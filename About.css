@@ -1,0 +1,181 @@
+/* === Global Settings === */
+*{
+    Margin: 0;
+    Padding: 0;
+    Box-sizing: border-box;
+    Font-family: 'Poppins', sans-serif;
+}
+
+Body {
+    Background-color:#fff3f3 ; /* نفس لون الخلفية الموحد */
+    Color: #ffffff;
+    Height: 100vh;
+    Overflow: hidden; /* عشان الصفحة متعملش سكرول زيادة */
+}
+
+/* === Navbar Styling === */
+.navbar {
+    Height: 80px;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 0 8%;
+    Background-color: transparent; /* خلفية شفافة عشان تسيح مع الصفحة */
+}
+
+.logo {
+    Text-decoration: none;
+    Font-size: 2rem;
+    Color: #000000;
+    Font-weight: 600;
+}
+.logo span { color:#4b7bff ; }
+
+.nav-links { display: flex; gap: 40px; }
+.nav-links a {
+    Text-decoration: none;
+    Color: #000000;
+    Font-weight: 700;
+    Transition: 0.3s;
+}
+.nav-links a:hover, .nav-links a.active { color:#4b7bff ; }
+
+.profile-icon img {
+    width: 50px;
+    height: 50px;
+    top:15px;
+    position: relative;
+    animation: img-portfile 8s ease-in-out infinite;
+    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Border: 2px solid #048500 ;
+}
+@keyframes img-portfile{
+    0%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+    50%{
+        border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
+    }
+    100%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+}
+
+
+/* === About Section === */
+.about-container {
+    Display: flex;
+    Align-items: center;
+    Justify-content: center;
+    Height: calc(100vh – 80px); /* باقي مساحة الشاشة */
+    Padding: 0 10%;
+    Gap: 50px;
+}
+
+/* 1. Text Styling */
+.about-text {
+    Flex: 1;
+    Max-width: 600px;
+}
+
+.subtitle {
+    Color: #000000;
+    Letter-spacing: 2px;
+    Margin-bottom: 10px;
+    Font-size: 1rem;
+    font-weight: 700;
+}
+
+.about-text h1 {
+    Font-size: 3rem;
+    Margin-bottom: 5px;
+    Color: #000000;
+    Line-height: 1.2;
+}
+
+.role {
+    Color: #1a23a1;
+    Font-weight: 700;
+    Margin-bottom: 25px;
+    Font-size: 1.2rem;
+}
+
+.bio {
+    Color: #000000;
+    Line-height: 1.7;
+    Margin-bottom: 30px;
+    Font-size: 20px;
+    font-weight: 700;
+}
+
+/* Skills Tags */
+.skills-wrapper {
+    Display: flex;
+    Gap: 10px;
+    Flex-wrap: wrap;
+    Margin-bottom: 30px;
+}
+
+.skill-tag {
+    Background: #9b89b8;
+    Color: #000000;
+    Padding: 8px 16px;
+    Border-radius: 20px;
+    Font-size: 0.85rem;
+    Border: 1px solid rgba(56, 189, 248, 0.1);
+    Transition: 0.3s;
+    font-weight: 700;
+}
+
+.skill-tag:hover {
+    Background: rgba(65, 72, 139, 0.2);
+    transform: translate3d(2px,2px,2px);
+}
+
+/* Social Icons */
+.social-links { display: flex; gap: 20px; }
+.social-links a {
+    Color: #ffffff;
+    Font-size: 1.5rem;
+    Transition: 0.3s;
+}
+.social-links a:hover {
+    Color: #38bdf8;
+    Transform: scale(1.1);
+}
+
+/* 2. Image Styling */
+.about-image {
+    Flex: 1;
+    Display: flex;
+    Justify-content: center;
+    Align-items: center;
+}
+
+.image-frame {
+    Position: relative;
+    Width: 450px;
+    Height: 450px;
+}
+
+.image-frame img {
+    width: 450px;
+    height: 450px;
+    top:15px;
+    position: relative;
+    animation: img-portfile 8s ease-in-out infinite;
+    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+}
+@keyframes img-portfile{
+    0%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+    50%{
+        border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
+    }
+    100%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+}
+
+

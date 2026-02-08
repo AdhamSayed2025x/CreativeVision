@@ -1,0 +1,1832 @@
+/* ======================================================
+   GLOBAL RESETS & ANIMATIONS (مشترك لكل الموقع)
+   ====================================================== */
+*{
+    Margin: 0;
+    Padding: 0;
+    Box-sizing: border-box;
+    Font-family: 'Poppins', sans-serif;
+    Text-decoration: none;
+    Transition: 0.4s;
+}
+
+/* الأنيميشن موحد لكل الصور */
+@keyframes img-portfile {
+    0% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; }
+    50% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; }
+    100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; }
+}
+
+/* =========================================
+نظام الثيمات والألوان (Themes System) 
+   ========================================= */
+
+/* الألوان الافتراضية (لو مفيش ثيم) */
+:root {
+    --primary-color: #38bdf8; /*أزرق فاتح */
+    
+    --bg-gradient: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+/* ثيم الرياضيات (أزرق) */
+.theme-math { --primary-color: #3b82f6; --bg-gradient: linear-gradient(135deg, #172554, #1e3a8a); }
+
+/* ثيم الفيزياء (أحمر ناري) */
+.theme-physics { --primary-color: #f43f5e; --bg-gradient: linear-gradient(135deg, #4c0519, #881337); }
+
+/* ثيم الميكانيكا (معدني) */
+.theme-mechanics { --primary-color: #4d4163; --bg-gradient: linear-gradient(135deg, #111827, #374151); }
+
+/* ثيم الرسم (أخضر هندسي) */
+Body.theme-drawing { --primary-color: #10b981; --bg-gradient: linear-gradient(135deg, #064e3b, #065f46); }
+
+/* ثيم الإنتاج (أصفر صناعي) */
+Body.theme-production { --primary-color: #eab308; --bg-gradient: linear-gradient(135deg, #422006, #713f12); }
+
+/* ثيم الصحة (تركواز) */
+Body.theme-health { --primary-color: #006118; --bg-gradient: linear-gradient(135deg, #134e4a, #115e59); }
+
+/* ثيم التاريخ (كلاسيكي) */
+Body.theme-history { --primary-color: #d97706; --bg-gradient: linear-gradient(135deg, #451a03, #78350f); }
+
+/* تطبيق المتغيرات على العناصر */
+.sidebar { border-right: 2px solid var(--primary-color); }
+.sidebar-nav li.active { background: var(--primary-color); color: #fff; box-shadow: 0 0 15px var(--primary-color); }
+.btn-upload { background: var(--primary-color); }
+H2, h3 { color: var(--primary-color); }
+
+
+
+/* ======================================================
+PAGE: LOGIN (تسجيل الدخول)
+   ====================================================== */
+Body.page-login {
+    Display: flex;
+    Justify-content: center;
+    Align-items: center;
+    Min-height: 100vh; /* عدلتها min-height عشان الموبايل */
+    background-color:#fff3f3; 
+    Background-size: cover;
+    Background-position: center;
+}
+
+/* تنسيق الحاوية الخلفية */
+.page-login .floating-bg {
+    Position: absolute;
+    Top: 0;
+    Left: 0;
+    Width: 100%;
+    Height: 100%;
+    pointer-events: none;
+    z-index: -1; /* عشان تكون ورا الفورم */
+    overflow: hidden;
+}
+
+/* تنسيق الأيقونات العام */
+.page-login .floating-bg i {
+    Position: absolute;
+    Bottom: -150px; /* تبدأ من تحت الشاشة */
+    Color: #000000; /* لون الأيقونة باهت */
+    Border-radius: 50%; /* شكل جمالي */
+    animation: floatUp 15s linear infinite;
+    z-index: 1;
+}
+
+/* توزيع الأيقونات وتغيير سرعاتها وأماكنها */
+.page-login .floating-bg i:nth-child(1) { left: 25%; width: 80px; height: 80px; font-size: 40px; animation-delay: 0s; }
+.page-login .floating-bg i:nth-child(2) { left: 10%; width: 20px; height: 20px; font-size: 20px; animation-delay: 2s; animation-duration: 12s; }
+.page-login .floating-bg i:nth-child(3) { left: 70%; width: 20px; height: 20px; font-size: 30px; animation-delay: 4s; }
+.page-login .floating-bg i:nth-child(4) { left: 40%; width: 60px; height: 60px; font-size: 35px; animation-delay: 0s; animation-duration: 18s; }
+.page-login .floating-bg i:nth-child(5) { left: 65%; width: 20px; height: 20px; font-size: 25px; animation-delay: 0s; }
+.page-login .floating-bg i:nth-child(6) { left: 75%; width: 110px; height: 110px; font-size: 50px; animation-delay: 3s; }
+.page-login .floating-bg i:nth-child(7) { left: 35%; width: 150px; height: 150px; font-size: 60px; animation-delay: 7s; }
+.page-login .floating-bg i:nth-child(8) { left: 50%; width: 25px; height: 25px; font-size: 20px; animation-delay: 15s; animation-duration: 45s; }
+.page-login .floating-bg i:nth-child(9) { left: 20%; width: 15px; height: 15px; font-size: 15px; animation-delay: 2s; animation-duration: 35s; }
+.page-login .floating-bg i:nth-child(10){ left: 85%; width: 150px; height: 150px; font-size: 70px; animation-delay: 0s; animation-duration: 11s; }
+
+/* حركة الأنيميشن (من تحت لفوق مع دوران) */
+@keyframes floatUp {
+    0% {Transform: translateY(0) rotate(0deg); Opacity: 0;}
+    20% {opacity: 1;}   
+    100% {Transform: translateY(-120vh) rotate(720deg);Opacity: 0;}
+}
+
+.page-login .wrapper {
+    Width: 420px;
+    Background: transparent;
+    Border: 4px solid rgb(0, 88, 170);
+    Backdrop-filter: blur(3px);
+    Color: #000000;
+    Border-radius: 12px;
+    Padding: 30px 40px;
+    Margin-top:0px;
+}
+
+.page-login .wrapper h1 {
+    Font-size: 30px;
+    Text-align: center;
+}
+
+.page-login .wrapper .input-box {
+    Position: relative;
+    Width: 100%;
+    Height: 50px;
+    Margin: 30px 0;
+}
+
+.page-login .input-box input {
+    Width: 100%;
+    Height: 100%;
+    Background: transparent;
+    Border: none;
+    Outline: none;
+    Border: 2px solid #000000;
+    Border-radius: 40px;
+    Font-size: 16px;
+    Color: #000000;
+    Padding: 20px 45px 20px 20px;
+}
+
+.page-login .input-box input::placeholder {
+    Color: #000000;
+}
+
+.page-login .input-box i {
+    Position: absolute;
+    Right: 20px;
+    Bottom: 17px;
+    Transform: translate(-50%);
+    Font-size: 20px;
+    color: #000;
+}
+
+.page-login .profile-img-wrapper {
+    Display: flex;
+    Justify-content: center;
+    Margin-bottom: 20px;
+    Margin-top: 20px;
+}
+
+.page-login .profile-img-wrapper img {
+    Width: 150px;
+    Height: 150px;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Border: 3px solid rgb(0, 88, 170) ;
+}
+
+.page-login .wrapper .btn {
+    Width: 100%;
+    Height: 45px;
+    Background: #000000;
+    Border: none;
+    Outline: none;
+    Border-radius: 40px;
+    Box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    Cursor: pointer;
+    Font-size: 16px;
+    Color: #ffffff;
+    Font-weight: 600;
+}
+
+.page-login .wrapper .btn:hover {
+    Background-color: #005485;
+    Color: #ffffff;
+}
+
+/* ======================================================
+PAGE: HOME (الرئيسية)
+   ====================================================== */
+Body.page-home {
+    Background-color: #fff3f3;
+}
+
+.page-home .hero {
+    Background-color: #fff3f3;
+    /*background: url(back.jpg);*/
+    Height: 100vh;
+}
+
+.page-home .hero .contanier {
+    Width: 80%;
+    Margin: auto;
+}
+
+.page-home .hero nav {
+    Height: 100px;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+}
+
+.page-home .hero nav .logo {
+    Color: #000000;
+    Font-size: 35px;
+    Font-weight: 700;
+}
+
+.page-home .hero nav .logo img{
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    background:fixed ;
+    margin-top: 40px;
+}
+
+.page-home .hero nav .logo span {
+    Color: rgb(0, 132, 255);
+}
+
+.page-home .hero nav .nav-links a {
+    Color: #000000;
+    Font-size: 20px;
+    Margin-left: 60px;
+    Margin-top: 0px;
+    Text-transform: capitalize;
+    Font-weight: 700;
+}
+
+.page-home .hero nav .nav-links{
+    align-items: center;
+    justify-content: center;
+    margin-top: -25px;
+}
+
+
+.page-home .hero nav .nav-links img {
+    Width: 50px;
+    Height: 50px;
+    Top: 20px;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Border: 2px solid rgb(0, 88, 170);
+}
+
+.page-home .hero nav .nav-links a:hover,
+.page-home .hero nav .nav-links a.active {
+    Color:#0044ff ;
+}
+
+.page-home .hero .content {
+    Display: flex;
+    Align-items: center;
+    Justify-content: space-between;
+}
+
+.page-home .hero .content .div-text h4 {
+    Color:rgb(0, 132, 255) ;
+    Font-size: 30px;
+    Letter-spacing: 2px;
+    margin-left: 130px;
+    margin-top: 40px;
+
+}
+
+.page-home .hero .content .div-text h1 {
+    Color: #000000;
+    Font-size: 60px;
+    Margin: 25px 0 10px;
+    Backdrop-filter: blur(30px);
+}
+
+.page-home .hero .content .div-text span {
+    Color:rgb(0, 132, 255) ;
+    Font-size: 25px;
+    Font-weight: 500;
+    Letter-spacing: 1;
+    margin-left: 90px;
+}
+
+.page-home .hero .content .div-text .social-link {
+    Margin-top: 30px;
+    margin-bottom: 20px;
+    margin-left: 110px;
+}
+
+.page-home .hero .content .div-text .social-link a i {
+    Width: 45px;
+    Height: 45px;
+    Background-color: #ffffff;
+    Border: 2px solid #4b7bff;
+    Color: #4b7bff;
+    Text-align: center;
+    Line-height: 45px;
+    Border-radius: 50%;
+    Margin-right: 20px;
+    Font-weight: 600;
+}
+
+.page-home .hero .content .div-text{
+    margin-top: 130px;
+    background: transparent;
+    border-radius: 12px;
+    /*border:3px solid #000;*/
+    backdrop-filter: blur(7px);
+    justify-content: center;
+    align-items: center;
+}
+
+
+.page-home .hero .content .div-text .social-link a i:hover {
+    Color: #000000;
+    Background-color: #beb6e2;
+}
+
+.page-home .hero .content .div-text .btn {
+    Padding: 10px 20px;
+    Background-color: #291875;
+    Border: 5px solid #00ff80;
+    Color: #242424;
+    Font-size: 18px;
+    Border-radius: 25px;
+    Box-shadow: 0 0 10px #4b93ff;
+}
+
+.page-home .hero .content .div-text .btn:hover {
+    Background-color: #000000;
+    Color: #0609f1;
+    Box-shadow: 0 0 0;
+}
+
+.page-home .hero .content .div-img {
+    Width: 50%;
+    margin-top: 90px;
+}
+
+.page-home .hero .content .div-img img {
+    Width: 100%;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+}
+
+/*القائمه المنسدلة للمواد*/
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    Display: none;
+    Position: absolute;
+    Background-color: #f9f9f9;
+    Min-width: 160px;
+    Box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 8px;
+    top: 25px;
+}
+.dropdown-content a {
+    Color: black !important;
+    Padding: 12px 16px;
+    Text-decoration: none;
+    Display: block;
+    Margin: 0 !important;
+    Font-size: 19px !important;
+    font-weight: 580;
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a:hover { background-color: #f1f1f1; color: #4b7bff !important;  border-radius: 8px;}
+
+/* ======================================================
+PAGE: SUBJECTS (المواد / الداشبورد)
+   ====================================================== */
+Body.page-subjects {
+    Background-color: #fff3f3;
+    Color: #000000;
+    Height: 100vh;
+    Overflow: hidden; /* عشان الصفحة متعملش سكرول زيادة */
+}
+
+
+
+.page-subjects .dashboard-layout {
+    Display: flex;
+    Width: 100%;
+    Height: 100vh;
+}
+
+/* Sidebar */
+.page-subjects .sidebar {
+    Width: 250px;
+    Height: 100%;
+    Background-color: #aaaaaa;
+    Display: flex;
+    Flex-direction: column;
+    Flex-shrink: 0;
+    Padding-top: 10px;
+    Border-radius: 0 12px 12px 0;
+}
+
+.page-subjects .logo-box {
+    Padding: 20px 30px;
+    Text-align: left;
+}
+
+.page-subjects .logo-box h2 { font-size: 1.4rem; color: #000000; }
+.page-subjects .logo-box span { color: var(--primary-color); }
+
+.page-subjects .sidebar-nav {
+    List-style: none;
+    Padding: 20px 10px;
+    Flex-grow: 1;
+}
+
+.page-subjects .sidebar-nav li {
+    Padding: 12px 20px;
+    Color: #000000;
+    Cursor: pointer;
+    Display: flex;
+    Align-items: center;
+    Gap: 15px;
+    Transition: all 0.3s ease;
+    Border-radius: 10px;
+    Margin-bottom: 5px;
+    Font-weight: 700;
+}
+
+.page-subjects .sidebar-nav li:hover, 
+.page-subjects .sidebar-nav li.active {
+    Background-color: #646464;
+    Color: #ffffff;
+    Font-weight: 700;
+}
+
+/* Main Wrapper & Header */
+.page-subjects .main-wrapper {
+    Flex: 1;
+    Display: flex;
+    Flex-direction: column;
+    Height: 100%;
+    Background-color: #fff3f3;
+}
+
+.page-subjects .top-header {
+    Height: 80px;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 0 40px;
+    Flex-shrink: 0;
+}
+
+.page-subjects .subject-info h2 { font-size: 1.3rem; color: var(--primary-color,#38bdf8); font-weight: 700; }
+.page-subjects .badge {
+    Font-size: 0.7rem;
+    Background-color: #000000;
+    Color: #ffffff;
+    Padding: 3px 8px;
+    Border-radius: 4px;
+    Margin-left: 10px;
+}
+
+.page-subjects .header-nav {
+    Display: flex;
+    Gap: 30px;
+}
+
+.page-subjects .header-nav a {
+    Text-decoration: none;
+    Color: #000000;
+    Font-weight: 700;
+    Font-size: 1rem;
+    Transition: 0.3s;
+}
+
+
+.page-subjects .header-nav a.active-link {
+    color: var(--primary-color,#38bdf8);
+    /*Color: #0044ff;*/
+    cursor: pointer;
+}
+.page-subjects .header-nav a:hover{
+    Color: #0044ff;
+    cursor: pointer;
+}
+.page-subjects .user-profile .avatar {
+    Width: 50px;
+    Height: 50px;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Border: 2px solid rgb(0, 132, 255);
+}
+
+.page-subjects .content-scrollable {
+    Flex: 1;
+    Overflow-y: auto;
+    Padding: 20px 40px;
+    Scrollbar-width: thin;
+    Scrollbar-color: #374151 transparent;
+}
+
+.page-subjects .welcome-state {
+    Margin-top: 100px;
+    Text-align: center;
+    Opacity: 0.6;
+}
+
+.page-subjects .icon-container {
+    Font-size: 3rem; 
+    Margin-bottom: 20px; 
+    Color: #2c2099; 
+}
+
+/* --- تصميم كارت الملفات الجديد --- */
+.files-grid {
+    Display: grid;
+    Grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    Gap: 20px;
+    Padding: 20px 0;
+    padding-bottom: 100px;
+}
+
+/* --- 2. جسم الكارت --- */
+.file-card {
+    Background: #fff;
+    Border: 1px solid #e2e8f0;
+    Border-radius: 15px;
+    Height: 240px; /* طول مناسب */
+    width: 300px;
+    Display: flex;
+    Flex-direction: column;
+    Position: relative;
+    Box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    Transition: 0.3s;
+    /*padding-bottom: 100px;*/
+}
+
+.file-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    z-index: 100;
+}
+
+.file-card, .card-bottom,.card-actions{
+    overflow: visible;
+    z-index: 1;
+}
+
+/* --- 3. الجزء العلوي (25%) --- */
+.card-top {
+    Height: 25%;
+    Background: #f1f5f9; /* رمادي فاتح */
+    Display: flex;
+    Align-items: center;
+    Justify-content: center;
+    Border-bottom: 1px solid #e2e8f0;
+}
+.card-top i { font-size: 2.5rem; color: #64748b; }
+
+/* --- 4. الجزء السفلي (75%) --- */
+.card-bottom {
+    Height: 75%;
+    Padding: 12px;
+    Display: flex;
+    Justify-content: space-between; /* يفصل اليمين عن الشمال */
+}
+
+/* البيانات (شمال) */
+.card-details {
+    Display: flex;
+    Flex-direction: column;
+    Gap: 8px;
+    Flex: 1;
+}
+.info-row { font-size: 0.9rem; color: #334155; }
+.info-row .label { 
+    Display: block; 
+    Font-size: 0.75rem; 
+    Font-weight: bold; 
+    Color: #94a3b8; 
+    Margin-bottom: 2px;
+}
+.info-row .value {
+     font-weight: 600;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     max-width: 160px;
+     display: inline-block;
+     vertical-align: bottom;
+     word-break: break-word;
+     font-size: 16px;
+     }
+ .name-text{
+    color: #334155;
+    font-size: 0.9rem;
+ }    
+
+/* الأكشنز (يمين) */
+.card-actions {
+    Display: flex;
+    Flex-direction: column;
+    Justify-content: space-between; /* البادج فوق والمنيو تحت */
+    Align-items: flex-end;
+    Width: 40px;
+}
+
+/* بادج الصيغة (PDF, JPG...) */
+.file-badge {
+    Background: #ef4444; color: #fff;
+    Padding: 5px 8px; border-radius: 6px;
+    Font-size: 0.7rem; font-weight: bold; text-transform: uppercase;
+}
+
+/* زرار القائمة (الثلاث نقط) */
+.menu-trigger {
+    Cursor: pointer; width: 30px; height: 30px;
+    Display: flex; align-items: center; justify-content: center;
+    Border-radius: 50%; transition: 0.2s; position: relative;
+    z-index: 101;
+}
+.menu-trigger:hover { background: #f1f5f9; }
+
+/* القائمة المنبثقة (Dropdown) */
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top:40px;
+    width: 160px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 9999;
+    border: 1px solid #e2e8f0;
+    padding: 5px;
+}
+.dropdown-menu.show { display: block; animation: fadeIn 0.2s ease; }
+.menu-item {
+    Padding: 10px; font-size: 0.85rem; color: #334155;
+    Cursor: pointer; display: flex; align-items: center; gap: 8px;
+    Border-bottom: 1px solid #f1f5f9;
+}
+.menu-item:hover { background: #f8fafc; }
+.menu-item.delete { color: #ef4444; }
+.menu-item.delete:hover { background: #fee2e2; }
+
+@keyframes popUp { from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);} }
+
+/*Floating Action Button*/
+.floating-add-btn{
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color,#38bdf8);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.floating-add-btn i{
+    font-size: 18px;
+}
+
+.floating-add-btn:hover{
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+.floating-add-btn:active{
+    transform: scale(0.9);
+}
+
+
+/* =========================================
+تصميم قسم المهام (Tasks Calendar UI) 
+   ========================================= */
+
+/* الصندوق الخارجي للتقويم */
+.tasks-container {
+    Padding: 20px;
+    Background: #fff;
+    Border-radius: 15px;
+    Box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    Animation: fadeIn 0.5s ease;
+}
+
+/* الشريط العلوي (السنة والشهر) */
+.calendar-header {
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Margin-bottom: 25px;
+    Background: #f8fafc;
+    Padding: 15px 20px;
+    Border-radius: 12px;
+    Border: 1px solid #e2e8f0;
+}
+
+.cal-controls {
+    Display: flex;
+    Gap: 20px;
+    Align-items: center;
+    Width: 100%;
+    Justify-content: center; /* توسيط التحكم */
+}
+
+.control-group {
+    Display: flex;
+    Align-items: center;
+    Gap: 15px;
+    Font-size: 1.1rem;
+    Font-weight: 700;
+    Color: #334155;
+}
+
+.control-btn {
+    Background: #fff;
+    Border: 1px solid #cbd5e1;
+    Width: 32px; height: 32px;
+    Border-radius: 8px;
+    Cursor: pointer;
+    Color: #64748b;
+    Transition: 0.2s;
+    Display: flex; align-items: center; justify-content: center;
+}
+.control-btn:hover { background: #38bdf8; color: #fff; border-color: #38bdf8; }
+
+/* شبكة الأيام (الجدول) */
+.calendar-grid {
+    Display: grid;
+    Grid-template-columns: repeat(7, 1fr); /* 7 أيام في الصف */
+    Gap: 10px;
+}
+
+.day-name {
+    Text-align: center;
+    Font-weight: bold;
+    Color: #94a3b8;
+    Margin-bottom: 10px;
+    Font-size: 0.85rem;
+    Text-transform: uppercase;
+}
+
+/* تصميم اليوم الواحد */
+.calendar-day {
+    Min-height: 100px;
+    Background: #fff;
+    Border: 1px solid #f1f5f9;
+    Border-radius: 10px;
+    Padding: 8px;
+    Cursor: pointer;
+    Transition: 0.2s;
+    Display: flex; flex-direction: column; gap: 5px;
+}
+.calendar-day:hover {
+    Border-color: #38bdf8;
+    Background: #f0f9ff;
+    Transform: translateY(-2px);
+}
+.calendar-day.today {
+    Border: 2px solid #38bdf8; /* برواز أزرق لليوم الحالي */
+    Background: #f8fafc;
+}
+
+.day-number {
+    Font-weight: bold;
+    Color: #475569;
+    Font-size: 0.9rem;
+}
+
+/* النقطة الملونة للتاسك */
+.task-dot {
+    Font-size: 0.75rem;
+    Padding: 3px 6px;
+    Border-radius: 4px;
+    Color: #fff;
+    White-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ألوان التاسك حسب الخطر */
+.task-green { background: #22c55e; } /* أمان */
+.task-yellow { background: #eab308; } /* فاضل يوم */
+.task-red { background: #ef4444; }    /* فاضل يومين (خطر) */
+
+
+/* =========================================
+القائمة المنبثقة لإضافة التاسك (Modal)
+   ========================================= */
+.task-modal {
+    Display: none; /* مخفي افتراضياً */
+    Position: fixed;
+    Top: 0; left: 0; width: 100%; height: 100%;
+    Background: rgba(15, 23, 42, 0.6); /* خلفية غامقة شفافة */
+    z-index: 9999;
+    justify-content: center; align-items: center;
+    backdrop-filter: blur(5px);
+}
+.task-modal.active { display: flex; animation: fadeIn 0.3s; }
+
+.modal-content {
+    Background: #fff;
+    Width: 400px;
+    Padding: 30px;
+    Border-radius: 20px;
+    Box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    Border: 1px solid #e2e8f0;
+}
+.modal-content input, .modal-content textarea {
+    Width: 100%;
+    Padding: 12px;
+    Margin-top: 8px; margin-bottom: 20px;
+    Border: 1px solid #cbd5e1;
+    Border-radius: 10px;
+    Font-family: inherit;
+    Outline: none;
+    resize: none;
+}
+
+
+.modal-content input:focus, .modal-content textarea:focus {
+    Border-color: #38bdf8;
+    Box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+.save-btn {
+    Width: 100%;
+    Padding: 12px;
+    Background: #0f172a;
+    Color: #fff;
+    Border: none;
+    Border-radius: 10px;
+    Font-weight: 600;
+    Cursor: pointer;
+    Transition: 0.3s;
+}
+.save-btn:hover { background: #38bdf8; }
+
+
+/* =========================================
+بادج الإشعارات في القائمة (Calendar Badge) 
+   ========================================= */
+.cal-badge {
+    Display: inline-flex;
+    Justify-content: center; align-items: center;
+    Width: 26px; height: 26px;
+    Border-radius: 50%;
+    Font-size: 0.75rem; font-weight: bold;
+    Color: #fff;
+    Margin-left: auto; /* عشان يروح يمين خالص */
+    Transition: 0.3s;
+    Background: #64748b; /* رمادي (افتراضي) */
+}
+
+/* ألوان التنبيه في القائمة */
+.badge-red { 
+    Background: #ef4444; 
+    Box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); 
+    Animation: pulse-red 2s infinite; 
+}
+.badge-yellow { background: #eab308; color: #fff; }
+.badge-green { background: #22c55e; }
+
+@keyframes pulse-red {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* =========================================
+   تنسيق صفحة Overview (توسط وأنيميشن) ✨
+   ========================================= */
+
+/* الكونتينر الكبير يوسط كل حاجة */
+.overview-container {
+    Display: flex;
+    Flex-direction: column;
+    Align-items: center; /* يوسط بالعرض */
+    Justify-content: space-between;
+    Text-align: center;
+    Max-width: 800px;
+    margin-left: 300px;
+    margin-top: 60px;
+    Animation: fadeIn 0.8s ease;
+}
+
+/* تنسيق الصورة (إزالة الخلفية والحدود) */
+.subject-banner {
+    Width: 300px !important;  /* حجم مناسب للصورة */
+    Height: 300px !important;
+    Background: transparent !important; /* خلفية شفافة */
+    Box-shadow: none !important; /* شيلنا الظل المربع */
+    Border: none !important;     /* شيلنا الحدود */
+    Margin-bottom: 30px;
+    Overflow: visible !important; /* عشان الظل بتاع الصورة يبان */
+    border-radius: 12px;
+    /* الأنيميشن (العوم) */
+    Animation: floatImage 4s ease-in-out infinite;
+}
+
+.subject-banner img {
+    Width: 100%;
+    Height: auto;
+    border-radius: 12px;
+    Object-fit: contain;
+    /* ظل للصورة نفسها مش للمربع */
+    Filter: drop-shadow(0 2px 5px var(--primary-color)); 
+}
+
+/* تنسيق الكلام تحت الصورة */
+.subject-description {
+    Background: #fff;
+    Padding: 40px;
+    Border-radius: 20px;
+    Box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-left: 3px solid var(--primary-color); /* الخط الأزرق فوق */
+    border-top: none !important;   /* شيلنا اللي في الجنب */
+    Width: 700px;
+    margin-top: 90px;
+    height: auto;
+}
+
+/* حركة العوم (نفس كود الرئيسية) */
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+/* =========================================
+   إصلاح تنسيق الـ Tasks (الجدول والزراير) 
+   ========================================= */
+
+/* الصندوق الخارجي */
+.tasks-container {
+    width: 900px;
+    Margin: 0 auto;
+    Background: #4d4d4d;
+    Padding: 25px;
+    Border-radius: 15px;
+    Box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* الشريط العلوي (Controls) */
+.calendar-header {
+    Display: flex;
+    Justify-content: space-between; /* يرمي الزراير في الجناب */
+    Align-items: center;
+    Margin-bottom: 25px;
+    Background: #f8fafc; /* لون رصاصي فاتح عشان الزراير تبان */
+    Padding: 15px 20px;
+    Border-radius: 12px;
+}
+
+.cal-controls {
+    Display: flex;
+    Align-items: center;
+    Gap: 15px;
+}
+
+/* تنسيق زراير التقليب (عشان تبان) */
+.control-btn {
+    Width: 35px;
+    Height: 35px;
+    Border-radius: 8px;
+    Border: 1px solid #cbd5e1; /* حدود رصاصي */
+    Background: #fff;
+    Color: #000000;
+    Cursor: pointer;
+    Display: flex;
+    Align-items: center;
+    Justify-content: center;
+    Transition: 0.2s;
+}
+.control-btn:hover {
+    Background: #38bdf8;
+    Color: #fff;
+    Border-color: #38bdf8;
+}
+
+/* النصوص (السنة والشهر) */
+#calYear, #calMonth {
+    Font-size: 1.1rem;
+    Font-weight: 700;
+    Color: #334155;
+    Min-width: 60px;
+    Text-align: center;
+    Display: inline-block;
+}
+
+/* --- إصلاح الشبكة (المهم جداً) --- */
+.calendar-grid {
+    Display: grid !important; /* لازم جريد */
+    Grid-template-columns: repeat(7, 1fr) !important; /* 7 أعمدة متساوية بالظبط */
+    Gap: 10px;
+    Width: 100%;
+}
+
+/* أسماء الأيام (Sun, Mon...) */
+.day-name {
+    Text-align: center;
+    Font-weight: bold;
+    Color: #fff;
+    Font-size: 0.85rem;
+    Padding-bottom: 10px;
+    Text-transform: uppercase;
+}
+
+/* مربعات الأيام */
+.calendar-day {
+    Min-height: 100px; /* طول ثابت للمربع */
+    Background: #fff;
+    Border: 1px solid #e2e8f0;
+    Border-radius: 10px;
+    Padding: 10px;
+    Display: flex;
+    Flex-direction: column;
+    Align-items: flex-start;
+    Cursor: pointer;
+    Transition: 0.2s;
+}
+.calendar-day:hover {
+    Background: #f0f9ff;
+    Border-color: #38bdf8;
+}
+
+/* =========================================
+شاشة معاينة الملفات (File Viewer Modal) ️
+   ========================================= */
+   .file-viewer-overlay {
+    Display: none; /* مخفي افتراضياً */
+    Position: fixed;
+    Top: 0; left: 0; width: 100%; height: 100%;
+    Background: rgba(0, 0, 0, 0.9); /* خلفية سوداء غامقة */
+    z-index: 10000; /* فوق كل حاجة */
+    flex-direction: column;
+    justify-content: center; align-items: center;
+}
+
+.viewer-header {
+    Width: 100%;
+    Padding: 15px 30px;
+    Display: flex; justify-content: space-between; align-items: center;
+    Color: #fff;
+    Background: rgba(0,0,0,0.5);
+    Position: absolute; top: 0;
+}
+
+.close-viewer-btn {
+    Background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer;
+}
+
+.viewer-content {
+    Width: 80%; height: 85%;
+    Background: #fff;
+    Border-radius: 8px;
+    Overflow: hidden;
+    Margin-top: 40px;
+}
+
+/* =========================================
+شاشة الشير المخصوصة (Share Modal) 
+   ========================================= */
+.share-box-content {
+    Background: #fff;
+    Padding: 30px;
+    Border-radius: 15px;
+    Width: 450px;
+    Text-align: center;
+    Position: relative;
+}
+
+.share-link-wrapper {
+    Display: flex;
+    Align-items: center;
+    Background: #f1f5f9;
+    Border: 1px solid #cbd5e1;
+    Border-radius: 8px;
+    Padding: 5px;
+    Margin-top: 20px;
+}
+
+.share-link-text {
+    Flex: 1;
+    Padding: 10px;
+    Font-size: 0.9rem;
+    Color: #334155;
+    White-space: nowrap;
+    Overflow: hidden;
+    Text-overflow: ellipsis; /* يختصر الكلام الطويل */
+    Border: none; background: transparent; outline: none;
+}
+
+.copy-btn {
+    Background: #38bdf8;
+    Color: #fff;
+    Border: none;
+    Padding: 10px 15px;
+    Border-radius: 6px;
+    Cursor: pointer;
+    Font-weight: bold;
+    Transition: 0.2s;
+}
+.copy-btn:hover { background: #0284c7; }
+
+
+/* =========================================
+   تنسيق القائمة المنسدلة (Dropdown Menu Fix) 
+   ========================================= */
+
+/* زرار التلات نقط نفسه */
+.menu-trigger {
+    Position: relative;
+    Cursor: pointer;
+    Width: 30px; height: 30px;
+    Display: flex; align-items: center; justify-content: center;
+    Border-radius: 50%;
+    Transition: 0.2s;
+}
+.menu-trigger:hover {
+    Background: #f1f5f9;
+}
+
+/* القائمة نفسها (مخفية افتراضياً) */
+.dropdown-menu {
+    Display: none; /* ده المهم عشان تكون مخفية */
+    Position: absolute;
+    Right: 0;
+    Top: 35px; /* تنزل تحت النقط بشوية */
+    Background: #fff;
+    Min-width: 160px;
+    Box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    Border-radius: 10px;
+    Border: 1px solid #e2e8f0;
+    z-index: 1000; /* عشان تظهر فوق أي حاجة */
+    overflow: hidden;
+    animation: fadeIn 0.2s ease;
+}
+
+/* الكلاس اللي الجافاسكريبت بيضيفه عشان تظهر */
+.dropdown-menu.show {
+    Display: block !important;
+}
+
+/* عناصر القائمة */
+.menu-item {
+    Padding: 10px 15px;
+    Font-size: 0.9rem;
+    Color: #475569;
+    Cursor: pointer;
+    Display: flex;
+    Align-items: center;
+    Gap: 10px;
+    Transition: 0.2s;
+    Text-decoration: none; /* عشان لو لينك */
+}
+
+.menu-item:hover {
+    Background: #f8fafc;
+    Color: #38bdf8;
+    Padding-left: 20px; /* حركة بسيطة كأنها بتتحرك */
+}
+
+/* زرار الحذف بلون مختلف */
+.menu-item.delete:hover {
+    Background: #fef2f2;
+    Color: #ef4444;
+}
+
+
+
+
+/* ======================================================
+PAGE: ABOUT (من أنا)
+   ====================================================== */
+Body.page-about {
+    Background-color: #fff3f3;
+    Color: #ffffff;
+    Height: 100vh;
+    Overflow: hidden;
+}
+
+/* Navbar Shared Style for About/Profile */
+.page-about .navbar, .page-profile .navbar {
+    Height: 80px;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 0 8%;
+    Background-color: transparent;
+}
+
+.page-about .logo, .page-profile .logo {
+    Text-decoration: none;
+    Font-size: 2rem;
+    Color: #000000;
+    Font-weight: 600;
+
+}
+.page-about .logo span, .page-profile .logo span { color: #4b7bff; }
+
+.page-about .nav-links, .page-profile .nav-links { display: flex; gap: 40px; }
+.page-about .nav-links a, .page-profile .nav-links a {
+    Text-decoration: none;
+    Color: #000000;
+    Font-weight: 700;
+    Transition: 0.3s;
+
+}
+
+.page-about .nav-links{
+    margin-top: 5px;
+}
+
+.page-about .nav-links a:hover, 
+.page-about .nav-links a.active,
+.page-profile .nav-links a:hover, 
+.page-profile .nav-links a.active { 
+    Color: #0044ff; 
+}
+
+.page-about .profile-icon img, .page-profile .profile-icon img {
+    Width: 50px;
+    Height: 50px;
+    Top: 5px;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Border: 2px solid rgb(0, 88, 170);
+}
+
+.page-about .about-container {
+    Display: flex;
+    Align-items: center;
+    Justify-content: space-between;
+    Height: calc(100vh - 99px);
+    margin-bottom: 60px;
+    Padding: 0 10%;
+    Gap: 50px;
+}
+
+.page-about .about-text {
+    Flex: 1;
+    Max-width: 600px;
+    letter-spacing: 2px;
+}
+
+.page-about .subtitle {
+    Color: #000000;
+    Letter-spacing: 2px;
+    Margin-bottom: 10px;
+    Font-size: 1rem;
+    Font-weight: 700;
+}
+
+.page-about .about-text h1 {
+    Font-size: 3rem;
+    Margin-bottom: 5px;
+    Color: #000000;
+    Line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.page-about .role {
+    Color: #1a23a1;
+    Font-weight: 700;
+    Margin-bottom: 25px;
+    Font-size: 1.2rem;
+}
+
+.page-about .bio {
+    Color: #000000;
+    Line-height: 1.7;
+    Margin-bottom: 30px;
+    Font-size: 20px;
+    Font-weight: 700;
+}
+
+.page-about .skills-wrapper {
+    Display: flex;
+    Gap: 10px;
+    Flex-wrap: wrap;
+    Margin-bottom: 30px;
+}
+
+.page-about .skill-tag {
+    Background: #9b89b8;
+    Color: #000000;
+    Padding: 8px 16px;
+    Border-radius: 20px;
+    Font-size: 0.85rem;
+    Border: 1px solid rgba(56, 189, 248, 0.1);
+    Transition: 0.3s;
+    Font-weight: 700;
+}
+
+.page-about .skill-tag:hover {
+    Background: rgba(65, 72, 139, 0.2);
+    Transform: translate3d(2px, 2px, 2px);
+}
+
+.page-about .social-links { display: flex; gap: 20px; }
+.page-about .social-links a {
+    Color: #ffffff;
+    Font-size: 1.5rem;
+    Transition: 0.3s;
+}
+.page-about .social-links a:hover {
+    Color: #38bdf8;
+    Transform: scale(1.1);
+}
+
+.page-about .about-image {
+    Flex: 1;
+    Display: flex;
+    Justify-content: center;
+    Align-items: center;
+}
+
+.page-about .image-frame {
+    Position: relative;
+    Width: 450px;
+    Height: 450px;
+}
+
+.page-about .image-frame img {
+    Width: 450px;
+    Height: 450px;
+    Top: 15px;
+    Position: relative;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+}
+
+/* ======================================================
+PAGE: PROFILE (البروفايل)
+   ====================================================== */
+Body.page-profile {
+    Background-color: #fff3f3;
+    /*background: url(back.jpg);*/
+    Color: #e5e7eb;
+    Min-height: 100vh;
+}
+
+/* Profile Navbar Styling Inherits from About section above (.navbar, .logo, etc) */
+
+.page-profile .active i {
+    Color:rgb(0, 88, 170) ;
+}
+
+.page-profile .profile-container {
+    Max-width: 1000px;
+    Margin: 0 auto;
+    Padding: 40px 20px;
+}
+
+.page-profile .profile-header {
+    background: transparent;
+    backdrop-filter: blur(4px);
+    /*Background-color: #aaaaaa;*/
+    Padding: 30px;
+    Border-radius: 16px;
+    Display: flex;
+    Align-items: center;
+    Gap: 30px;
+    Margin-bottom: 30px;
+    Border: 3px solid rgb(0, 88, 170);
+    Box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.page-profile .profile-avatar {
+    Width: 100px;
+    Height: 100px;
+    Border: 3px solid rgb(0, 88, 170) ;
+    Animation: img-portfile 8s ease-in-out infinite;
+    Border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Object-fit: cover;
+}
+
+.page-profile .user-details h1 {
+    Margin: 0 0 10px 0;
+    Font-size: 1.8rem;
+    Color: #000000;
+}
+
+.page-profile .user-details div {
+    Display: flex;
+    Gap: 10px;
+    Flex-wrap: wrap;
+}
+
+.page-profile .user-details span {
+    Background-color: #ffffff;
+    Color: #000000;
+    Padding: 6px 14px;
+    Border-radius: 6px;
+    Font-size: 0.85rem;
+    Font-weight: 700;
+    /*Border: 2px solid rgb(0, 88, 170) ;*/
+}
+
+.page-profile .stats-grid {
+    Display: grid;
+    Grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    Gap: 20px;
+    Margin-bottom: 40px;
+}
+
+.page-profile .stat-card {
+    Background-color: #575757;
+    Padding: 25px;
+    Border-radius: 12px;
+    Border: 1px solid rgba(255,255,255,0.05);
+    Display: flex;
+    Align-items: center;
+    Gap: 20px;
+    Transition: transform 0.3s ease;
+}
+
+.page-profile .stat-card:hover {
+    Transform: translateY(-5px);
+}
+
+.page-profile .stat-icon {
+    Width: 50px;
+    Height: 50px;
+    Border-radius: 10px;
+    Background-color: rgba(56, 189, 248, 0.1);
+    Color: #38bdf8;
+    Display: flex;
+    Align-items: center;
+    Justify-content: center;
+    Font-size: 1.5rem;
+}
+
+.page-profile .stat-info h3 {
+    Font-size: 1.6rem;
+    Margin: 0;
+    Color: #fff;
+}
+
+.page-profile .stat-info p {
+    Margin: 0;
+    Color: #ffffff;
+    Font-size: 0.9rem;
+}
+
+.page-profile h2 {
+    Color: #4b7bff;
+    font-size: 1.6rem;
+    Margin-bottom: 20px;
+    Font-weight: 700;
+}
+
+.page-profile .courses-table {
+    Width: 100%;
+    Border-collapse: collapse;
+    Background-color: #000000;
+    Border-radius: 12px;
+    Overflow: hidden;
+    Border: 1px solid rgba(168, 168, 168, 0.267);
+}
+
+.page-profile .courses-table th, 
+.page-profile .courses-table td {
+    Padding: 16px 24px;
+    Text-align: left;
+    Border-bottom: 1px solid #a8a8a83b;
+}
+
+.page-profile .courses-table th {
+    Background-color: #111827;
+    Color: #ffffff;
+    Font-weight: 700;
+    Font-size: 1rem;
+}
+
+.page-profile .courses-table td {
+    Color: #e5e7eb;
+    Font-size: 1.1rem;
+}
+
+.page-profile .courses-table tr:last-child td {
+    Border-bottom: none;
+}
+
+.page-profile .status-pass {
+    Color: #4ade80;
+    Font-weight: 500;
+}
+
+.page-profile .status-pending {
+    Color: #facc15;
+    Font-weight: 500;
+}
+
+.page-profile .logout-btn {
+    Background-color: #000000;
+    Color: #fff;
+    Border: 1px solid rgb(78, 78, 78);
+    Padding: 8px 16px;
+    Border-radius: 8px;
+    Cursor: pointer;
+    Font-weight: 700;
+    Transition: 0.3s;
+    Font-family: 'Poppins', sans-serif;
+    margin-top: 40px;
+    letter-spacing: 1px;
+}
+.page-profile .logout-btn:hover {
+    Background-color: #ff0000;
+    Color: #ffffff;
+}
+
+.page-profile .edit-btn {
+    background-color:#000000;
+    Color: #fff;
+    Border: 1px solid rgb(78, 78, 78);
+    Padding: 8px 16px;
+    Border-radius: 8px;
+    Cursor: pointer;
+    Font-weight: 700;
+    Transition: 0.3s;
+    Font-family: 'Poppins', sans-serif;
+    margin-top: 40px;
+    letter-spacing: 1px;
+}
+.page-profile .edit-btn:hover {
+    Background-color: #fff;
+    Color: #000;
+}
+
+
+/* ============ FOOTER STYLE ============ */
+.main-footer {
+    Background-color: #fff3f3;
+    height: 90px;
+    Color: white;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 0 30px;
+    z-index: 1000;
+    font-size: 0.9rem;
+    border-top: 4px solid black;
+    position: fixed; /* تثبيت الفوتر */
+    bottom: 0;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+}
+
+.footer-section {
+    Display: flex;
+    Flex-direction: column;
+    Justify-content: center;
+}
+
+.footer-section.left {
+    Font-weight: bold;
+    Font-size: 1.1rem;
+    Color: #000000;
+    margin-left: 40px;
+}
+
+.footer-section.far-right p {
+    Font-weight: 600;
+    Margin-top: 2px;
+    color: #000000;
+    font-size: 20px;
+}
+
+.footer-section small {
+    Color: #4b4b4b;
+    Font-size: 0.75rem;
+    margin-top: 0;
+}
+
+/* Contact Popups */
+.right-contact {
+    Flex-direction: row;
+    Gap: 20px;
+    color: #000000;
+}
+
+.contact-item {
+    Position: relative;
+}
+
+.icon-trigger {
+    Display: flex;
+    Justify-content: center;
+    Align-items: center;
+    Cursor: pointer;
+    Transition: 0.3s;
+    Width: 45px;
+    Height: 45px;
+    Background-color: #ffffff;
+    Border: 2px solid #4b7bff;
+    Color: #4b7bff;
+    Text-align: center;
+    Line-height: 45px;
+    Border-radius: 50%;
+    Margin-right: 20px;
+    Font-weight: 700;
+}
+.icon-trigger i{
+    color: #000000;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.icon-trigger:hover{
+    Color: #ffffff;
+    Background-color: #beb6e2;
+}
+
+.contact-popup {
+    Display: none; /* مخفي افتراضياً */
+    Position: absolute;
+    Bottom: 60px; /* فوق الفوتر بشوية */
+    Left: 50%;
+    Transform: translateX(-50%);
+    background-color: #fff3f3;
+    Color: black;
+    Padding: 10px;
+    Border-radius: 8px;
+    Box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    Min-width: 140px;
+    Text-align: center;
+    z-index: 2000; /* عشان يظهر فوق أي حاجة */
+}
+
+.contact-popup.show {
+    Display: block;
+    Animation: fadeIn 0.3s ease;
+}
+
+.contact-popup a {
+    Display: block;
+    Text-decoration: none;
+    Color: #000000;
+    Padding: 8px 0;
+    Font-size: 0.9rem;
+    Border-bottom: 1px solid #260e92;
+    font-weight: 700;
+}
+
+.contact-popup a:hover {
+    Color: var(--primary-color);
+    Font-weight: bold;
+}
+
+.footer-section.far-right {
+    Text-align: right;
+}
+
+@keyframes fadeIn {
+    From { opacity: 0; transform: translate(-50%, 10px); }
+    To { opacity: 1; transform: translate(-50%, 0); }
+}
+
+
+/* تنسيقات كارت التعديل الجديد */
+/* 1. الخلفية وضبط التوسيط */
+.modal-overlay {
+    Position: fixed;
+    Top: 0; left: 0;
+    Width: 100%; height: 100%;
+    Background: rgba(0, 0, 0, 0.6); /* تغميق الخلفية للتركيز */
+    Backdrop-filter: blur(8px); /* تأثير ضبابي خفيف ورا الكارت */
+    Display: none;
+    Justify-content: center;
+    Align-items: center;
+    z-index: 2000;
+}
+
+/* 2. جسم الكارت نفسه */
+.modal-card {
+    Background: #ffffff;
+    Width: 90%;
+    Max-width: 400px; /* عرض مناسب للشاشات */
+    Border-radius: 20px; /* حواف دائرية ناعمة */
+    Padding: 30px; /* مساحة داخلية واسعة */
+    Box-shadow: 0 20px 50px rgba(0,0,0,0.15); /* ظل ناعم */
+    Border: 1px solid #f0f0f0;
+    Font-family: inherit; /* ياخد نفس خط الموقع */
+}
+
+/* 3. الهيدر (السهم والعنوان) */
+.modal-header {
+    Display: flex;
+    Align-items: center;
+    Gap: 15px;
+    Margin-bottom: 30px; /* مسافة كبيرة تحت الهيدر */
+    Padding-bottom: 15px;
+    Border-bottom: 1px solid #eee; /* خط فاصل خفيف */
+}
+
+.modal-header h3 {
+    right: 0px;
+    Font-size: 1.4rem;
+    Color: #333;
+    Font-weight: 700;
+}
+
+.modal-header i {
+    Font-size: 1.2rem;
+    Color: #666;
+    Cursor: pointer;
+    Padding: 5px;
+    Transition: 0.2s;
+}
+.modal-header i:hover { color: #00d2ff; transform: translateX(-3px); }
+
+/* 4. تنسيق الصورة (توسيط وتجميل) */
+.image-upload-wrapper {
+    Width: 120px;
+    Height: 120px;
+    Margin: 0 auto 25px; /* توسيط تلقائي ومسافة تحتها */
+    Position: relative;
+    Border-radius: 50%;
+    Border: 4px solid #f8f9fa; /* برواز أبيض خفيف */
+    Box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    Cursor: pointer;
+    Overflow: hidden;
+}
+
+.image-upload-wrapper img {
+    Width: 100%;
+    Height: 100%;
+    Object-fit: cover;
+    Transition: 0.3s;
+}
+.image-upload-wrapper:hover img { transform: scale(1.05); }
+
+/* 5. خانات الإدخال (تنظيم الليبل والإنبوت) */
+.input-group {
+    Margin-bottom: 20px; /* مسافة بين كل خانة والتانية */
+    Text-align: left;
+}
+
+.input-group label {
+    Display: block;
+    Margin-bottom: 8px;
+    Color: #555;
+    Font-weight: 600;
+    Font-size: 0.95rem;
+}
+
+.input-group input {
+    Width: 100%;
+    Padding: 12px 15px; /* مساحة مريحة للكتابة */
+    Border: 2px solid #eee;
+    Border-radius: 10px;
+    Font-size: 1rem;
+    Outline: none;
+    Background: #fdfdfd;
+    Box-sizing: border-box; /* يمنع الإنبوت يخرج بره الكارت */
+    Transition: 0.3s;
+}
+
+.input-group input:focus {
+    Border-color: #00d2ff;
+    Background: #fff;
+}
+
+/* تنسيق الثيم (Theme Switcher) */
+.theme-selector {
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 12px;
+    Background: #f8f9fa;
+    Border-radius: 10px;
+    Color: #666;
+    Border: 1px solid #eee;
+}
+
+/* 6. زرار الحفظ */
+.save-btn {
+    Width: 100%;
+    Margin-top: 15px;
+    Padding: 14px;
+    Background: linear-gradient(135deg, #00d2ff, #0078ff); /* تدرج أزرق */
+    Color: white;
+    Border: none;
+    Border-radius: 12px;
+    Font-size: 1.1rem;
+    Font-weight: bold;
+    Cursor: pointer;
+    Box-shadow: 0 4px 15px rgba(0, 110, 255, 0.3);
+    Transition: transform 0.2s;
+}
+
+.save-btn:active { transform: scale(0.98); }
+
+/* أيقونة الكاميرا */
+.camera-icon {
+    Position: absolute;
+    Bottom: 0;
+    Left: 0;
+    Width: 100%;
+    Height: 30%;
+    Background: rgba(0, 0, 0, 0.6);
+    Display: flex;
+    Justify-content: center;
+    Align-items: center;
+    Color: #fff;
+    Font-size: 14px;
+    z-index: 2;
+}

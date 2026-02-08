@@ -1,0 +1,258 @@
+/* =========================================
+إعدادات الصفحة العامة (Global Settings)
+   ========================================= */
+*{
+    Margin: 0;
+    Padding: 0;
+    Box-sizing: border-box;
+    Font-family: 'Poppins', sans-serif; /* تأكد إن الخط ده مربوط في الـ HTML */
+}
+
+Body {
+    Background-color: #fff3f3; /* الخلفية الغامقة الأساسية */
+    Color: #e5e7eb; /* لون النص الفاتح */
+    Min-height: 100vh;
+}
+
+/* =========================================
+تنسيق الناف بار (Navbar Styling)
+   ========================================= */
+.navbar {
+    Height: 80px;
+    Display: flex;
+    Justify-content: space-between;
+    Align-items: center;
+    Padding: 0 10%; /* هوامش جانبية مريحة */
+    Background-color: transparent; /* خلفية شفافة عشان تسيح مع الصفحة */
+}
+
+.logo {
+    Font-size: 1.5rem;
+    Color: #000000;
+    Font-weight: 700;
+    Text-decoration: none; /* عشان يشيل الخط من تحت اللينك */
+}
+.logo span { color: #4b7bff; } /* تلوين كلمة Vision بالأزرق */
+
+.nav-links {
+    List-style: none;
+    Display: flex;
+    Gap: 30px;
+}
+
+.nav-links li a {
+    Text-decoration: none;
+    Color: #000000;
+    Font-weight: 700;
+    Transition: 0.3s;
+}
+
+.nav-links li a:hover, 
+.nav-links li a.active {
+    Color: #0044ff;
+}
+
+/* أيقونة البروفايل في الناف بار */
+.active i {
+    Color: #00ff22; /* لون أيقونة المستخدم لما تكون نشطة */
+}
+
+
+/* =========================================
+حاوية البروفايل (Profile Container)
+   ========================================= */
+.profile-container {
+    Max-width: 1000px;
+    Margin: 0 auto; /* سنتر في نص الشاشة */
+    Padding: 40px 20px;
+}
+
+/* =========================================
+هيدر البروفايل (Profile Header Card)
+   ========================================= */
+.profile-header {
+    Background-color: #aaaaaa; /* لون الكارت (افتح سنة من الخلفية) */
+    Padding: 30px;
+    Border-radius: 16px;
+    Display: flex;
+    Align-items: center;
+    Gap: 30px;
+    Margin-bottom: 30px;
+    Border: 1px solid rgba(255,255,255,0.05); /* حدود خفيفة جداً */
+    Box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar {
+    Width: 100px;
+    Height: 100px;
+    Border-radius: 50%;
+    Border: 3px solid #005014; /* برواز أزرق للصورة */
+    animation: img-portfile 8s ease-in-out infinite;
+    border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    Object-fit: cover;
+}
+@keyframes img-portfile{
+    0%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+    50%{
+        border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
+    }
+    100%{
+        border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+    }
+}
+
+.user-details h1 {
+    Margin: 0 0 10px 0;
+    Font-size: 1.8rem;
+    Color: #fff;
+}
+
+.user-details div {
+    Display: flex;
+    Gap: 10px;
+    Flex-wrap: wrap; /* عشان لو الشاشة صغرت ينزلوا تحت بعض */
+}
+
+.user-details span {
+    Background-color: #ffffff;
+    Color: #000000;
+    Padding: 6px 14px;
+    Border-radius: 6px;
+    Font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* =========================================
+شبكة الإحصائيات (Stats Grid)
+   ========================================= */
+.stats-grid {
+    Display: grid;
+    Grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* ريسبونسيف */
+    Gap: 20px;
+    Margin-bottom: 40px;
+}
+
+.stat-card {
+    Background-color: #000000;
+    Padding: 25px;
+    Border-radius: 12px;
+    Border: 1px solid rgba(255,255,255,0.05);
+    Display: flex;
+    Align-items: center;
+    Gap: 20px;
+    Transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    Transform: translateY(-5px); /* حركة خفيفة لفوق لما تقف عليه */
+}
+
+.stat-icon {
+    Width: 50px;
+    Height: 50px;
+    Border-radius: 10px;
+    Background-color: rgba(56, 189, 248, 0.1);
+    Color: #38bdf8;
+    Display: flex;
+    Align-items: center;
+    Justify-content: center;
+    Font-size: 1.5rem;
+}
+
+.stat-info h3 {
+    Font-size: 1.6rem;
+    Margin: 0;
+    Color: #fff;
+}
+
+.stat-info p {
+    Margin: 0;
+    Color: #ffffff;
+    Font-size: 0.9rem;
+}
+
+/* =========================================
+جدول المواد (Courses Table)
+   ========================================= */
+H2 {
+    Color: #ffffff;
+    Font-size: 1.4rem;
+    Margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.courses-table {
+    Width: 100%;
+    Border-collapse: collapse;
+    Background-color: #000000;
+    Border-radius: 12px;
+    Overflow: hidden; /* عشان الحواف الدائرية تبان */
+    Border: 1px solid rgba(255,255,255,0.05);
+}
+
+.courses-table th, 
+.courses-table td {
+    Padding: 16px 24px;
+    Text-align: left;
+    Border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.courses-table th {
+    Background-color: #111827; /* لون الهيدر بتاع الجدول */
+    Color: #ffffff;
+    Font-weight: 700;
+    Font-size: 1.6rem;
+}
+
+.courses-table td {
+    Color: #e5e7eb;
+    Font-size: 1rem;
+}
+
+.courses-table tr:last-child td {
+    Border-bottom: none; /* شيل الخط من آخر صف */
+}
+
+/* ألوان الحالة (Status Colors) */
+.status-pass {
+    Color: #4ade80; /* أخضر */
+    Font-weight: 500;
+}
+
+.status-pending {
+    Color: #facc15; /* أصفر */
+    Font-weight: 500;
+}
+.logout-btn{
+    background-color: #000000;
+    color: #fff;
+    border: 1px solid rgb(78, 78, 78);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+.logout-btn:hover{
+    background-color: #fff;
+    color: #000;
+}
+
+.edit-btn{
+    background-color: #000000;
+    color: #fff;
+    border: 1px solid rgb(78, 78, 78);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+.edit-btn:hover{
+    background-color: #fff;
+    color: #000;
+}

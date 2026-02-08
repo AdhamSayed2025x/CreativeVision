@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision Subjects</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="hero.png">
+    
+    <style>
+        /* ستايلات خاصة بصفحة المواد لضمان العرض */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 200px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1000; border-radius: 8px; top: 100%; left: 0; }
+        .dropdown-content a { color: black !important; padding: 12px 16px; text-decoration: none; display: block; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a:hover { background-color: #f1f1f1; color: #4b7bff !important; }
+        .breadcrumb-separator { margin: 0 10px; color: #6b7280; font-size: 1.2rem; }
+        .section-active-title { color: #38bdf8; font-weight: 600; }
+    </style>
+</head>
+<body class="page-subjects">
+
+    <canvas id="drawingCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9998; pointer-events: none; display: none;"></canvas>
+
+    <div id="toolsToolbar" style="display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1f2937; padding: 10px 20px; border-radius: 50px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5); gap: 15px; align-items: center;">
+        <input type="color" id="penColor" value="#38bdf8" style="width: 30px; height: 30px; border: none; cursor: pointer; background: none;">
+        <button id="toolPen"><i class="fa-solid fa-pen"></i></button>
+        <button id="toolEraser"><i class="fa-solid fa-eraser"></i></button>
+        <button id="toolClear"><i class="fa-solid fa-trash"></i></button>
+        <button id="closeToolsBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="logo-box">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2>Creative<span>Vision</span></h2>
+                </a>
+            </div>
+
+            <ul class="sidebar-nav" id="sidebarNav">
+                <li class="active" data-section="Overview"><i class="fa-solid fa-house"></i> Overview</li>
+                <li data-section="Lectures"><i class="fa-solid fa-person-chalkboard"></i> Lectures</li>
+                <li data-section="Sections"><i class="fa-solid fa-users-viewfinder"></i> Sections</li>
+                <li data-section="Assignments"><i class="fa-solid fa-file-pdf"></i> Assignments</li>
+                <li data-section="Presentations"><i class="fa-solid fa-tv"></i>Presentations </li>
+                <li data-section="Projects"><i class="fa-solid fa-folder-open"></i> Projects</li>
+                <li data-section="3D Simulation"><i class="fa-solid fa-cube"></i>3DSimulation(Soon)</li>
+                <li data-section="Tasks"><i class="fa-solid fa-list-check"></i> Tasks</li>
+                <li id="activateToolsBtn"><i class="fa-solid fa-toolbox"></i> Tools(Soon)</li>
+                <li data-section="Calendar"><i class="fa-solid fa-calendar-days"></i> Calendar</li>
+            </ul>
+        </aside>
+
+        <main class="main-wrapper">
+            
+            <header class="top-header">
+                <div class="subject-info" style="display: flex; align-items: center;">
+                    <div>
+                        <h2 id="mainSubjectTitle" style="display: inline;">Subject Name</h2>
+                        <span class="badge" id="subjectCode">CODE</span>
+                    </div>
+
+                    <div id="dynamicHeaderPart" style="display: flex; align-items: center;"></div>
+
+                    <button id="addContentBtn" style="display: none; background: none; border: none; cursor: pointer; color: #38bdf8; font-size: 1.2rem; margin-left: 15px;">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </div>
+                
+                <nav class="header-nav" style="display: flex; gap: 20px;">
+                    <a href="index.html">Home</a>
+                    <div class="dropdown">
+                        <a href="#" class="active-link" style="cursor: pointer;">Subjects <i class="fa-solid fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="subjects.html?id=math2">Mathematics 2</a>
+                            <a href="subjects.html?id=physics2">Physics 2</a>
+                            <a href="subjects.html?id=mechanics2">Mechanics 2</a>
+                            <a href="subjects.html?id=drawing2">Engineering Drawing 2</a>
+                            <a href="subjects.html?id=production">Production Tech</a>
+                            <a href="subjects.html?id=health">Health&Population</a>
+                            <a href="subjects.html?id=history">History-Eng&Tech</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="user-profile">
+                    <a href="profile&dashboard.html"><img src="hero.png"  alt="Profile" class="avatar" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-color);"></a>
+                </div>
+            </header>
+
+            <div class="content-scrollable" id="dynamicContent">
+                <div class="welcome-state">
+                    <h1>Select Content</h1>
+                    <p>Choose a category from the sidebar.</p>
+                </div>
+                <div class="files-grid"></div>
+            </div>
+            <div class="floating-add-btn" id="addFileBtn">
+                <i class="fa-regular fa-pen-to-square"></i>
+            </div>
+            <input type="file" id="fileInput" hidden>
+        </main>
+    </div>
+
+
+
+
+    <script>
+        /* ======================================================
+        Engine v4.0 (Final Release) - Video, Audio & Database
+        ====================================================== */
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.replace('login.html');
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+        console.log("System Ready...");
+        let currentSection = 'Overview';
+        let calDate = new Date();
+        window.selectedTaskKey = null;
+        // 1. ( )
+        const subjectsInfo = {
+        'math2': { name: 'Mathematics 2', code: 'MTH-021', img: 'subjectsphoto/Math.jpeg', desc:
+       'Calculus & Algebra' },
+        'physics2': { name: 'Physics 2', code: 'PHY-022', img: 'subjectsphoto/Physics (2).jpeg',
+       desc: 'Electricity & Magnetism' },
+        'mechanics2': { name: 'Mechanics 2', code: 'MEC-023', img:
+       'subjectsphoto/Mechanics.jpeg', desc: 'Dynamics' },
+        'drawing2': { name: 'Engineering Drawing 2', code: 'DRW-024', img:
+       'subjectsphoto/Drawing.jpeg', desc: 'Assembly' },
+        'production': { name: 'Production Tech', code: 'PRO-025', img:
+       'subjectsphoto/Production.jpeg', desc: 'Manufacturing' },
+        'health': { name: 'Health & Population', code: 'HAP-026', img: 'subjectsphoto/Health.jpeg',
+       desc: 'Public Health' },
+        'history': { name: 'History of Eng & Tech', code: 'HET-027', img:
+       'subjectsphoto/History.jpeg', desc: 'History' }
+        };
+        const themesMap = {
+        'math2': 'theme-math', 'physics2': 'theme-physics', 'mechanics2': 'theme-mechanics',
+        'drawing2': 'theme-drawing', 'production': 'theme-production', 'health': 'theme-health',
+       'history': 'theme-history'
+        };
+        // 
+       const params = new URLSearchParams(window.location.search);
+        let subID = params.get('id');
+        if (!subID || !subjectsInfo[subID]) subID = 'math2';
+        const currentSubject = subjectsInfo[subID];
+        
+        const titleEl = document.getElementById('mainSubjectTitle');
+        const codeEl = document.getElementById('subjectCode');
+        if (titleEl) titleEl.innerText = currentSubject.name;
+        if (codeEl) codeEl.innerText = currentSubject.code;
+        document.body.className = 'page-subjects ' + (themesMap[subID] || 'theme-math');
+        // ==========================================
+        // (Controller)
+        // ==========================================
+        function updatePageContent() {
+        const grid = document.querySelector('.files-grid');
+        const welcome = document.querySelector('.welcome-state');
+        const addBtn = document.getElementById('addFileBtn');
+        const header = document.getElementById('dynamicHeaderPart');
+        if (grid) grid.innerHTML = "";
+        if (welcome) welcome.style.display = 'none';
+        if (header) header.innerHTML = `<span class="breadcrumb-separator" style="margin:0
+       10px;">/</span><span style="color: var(--primary-color,#38bdf8); font-weight:600;">${currentSection}</span>`;
+        if (currentSection === 'Tasks') {
+        if (addBtn) addBtn.style.display = 'none';
+        grid.innerHTML = `
+        <div class="tasks-container">
+        <div class="calendar-header">
+        <div class="cal-controls">
+        <button class="control-btn" onclick="changeYear(-1)"><i class="fa-solid fachevron-left"></i></button>
+        <span id="calYear">${calDate.getFullYear()}</span>
+        <button class="control-btn" onclick="changeYear(1)"><i class="fa-solid fachevron-right"></i></button>
+        </div>
+        <div class="cal-controls">
+        <button class="control-btn" onclick="changeMonth(-1)"><i class="fa-solid fachevron-left"></i></button>
+        <span id="calMonth" style="min-width:100px; textalign:center;">${calDate.toLocaleString('default',
+       { month: 'long' })}</span>
+       <button class="control-btn" onclick="changeMonth(1)"><i class="fa-solid fachevron-right"></i></button>
+       </div>
+       </div>
+       <div class="calendar-grid" id="calendarDays"></div>
+       </div>
+       <div class="task-modal" id="taskModal" onclick="closeModal(event)">
+       <div class="modal-content" onclick="event.stopPropagation()">
+       <h3>Manage Task</h3>
+       <input type="text" id="taskTitle" placeholder="Task Title">
+       <textarea id="taskDesc" rows="3" placeholder="Details..."></textarea>
+       <div style="display:flex; gap:10px; margin-top:15px;">
+       <button class="save-btn" onclick="saveTask()" style="flex:2;">Save</button>
+       <button class="delete-btn" onclick="deleteTask()" style="flex:1;
+       background:#ef4444; color:#fff; border:none; border-radius:8px; cursor:pointer;">Delete</button>
+       </div>
+       </div>
+       </div>`;
+       renderCalendar();
+       } else if (currentSection === 'Overview') {
+       if (addBtn) addBtn.style.display = 'none';
+       const imgSrc = currentSubject.img || 'https://via.placeholder.com/800x300';
+       grid.innerHTML = `
+       <div class="overview-container" style="width: 100%; animation: fadeIn 0.5s;">
+        <div class="subject-banner" style="width: 100%; height: 250px; border-radius: 15px;
+        overflow: hidden; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="subject-description" style="background: #fff; padding: 30px; borderradius:
+        15px; border-left: 5px solid var(--primary-color); Border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+        <h2 style="color: #1e293b; margin-bottom: 15px;">About
+        ${currentSubject.name}</h2>
+        <p style="color: #64748b; line-height: 1.8; font-size: 1.1rem;">
+        ${currentSubject.desc || 'No description available for this subject.'}
+        </p>
+        </div>
+        </div> `;
+       } else {
+       if (addBtn) addBtn.style.display = 'flex';
+       loadFilesForSection(subID, currentSection);
+       }
+       }
+       
+       // 
+       const sidebarLinks = document.querySelectorAll('.sidebar-nav li');
+       sidebarLinks.forEach(link => {
+       link.addEventListener('click', function() {
+       if(this.innerText.includes('Tools') || this.innerText.includes('3D') ||
+       this.innerText.includes('Calendar')) return;
+       sidebarLinks.forEach(l => l.classList.remove('active'));
+       this.classList.add('active');
+       currentSection = this.getAttribute('data-section') || this.innerText.trim();
+       updatePageContent();
+       });
+       });
+       // 
+       const addBtn = document.getElementById('addFileBtn');
+       const fileInp = document.getElementById('fileInput');
+       if(addBtn && fileInp) addBtn.addEventListener('click', () => fileInp.click());
+       if (fileInp) {
+       fileInp.addEventListener('change', function() {
+       const file = this.files[0];
+       if (file) {
+       // ( )
+       if (file.size > 3 * 1024 * 1024) { // 3 
+       alert("Warning: Large files might not save in local demo mode. Please use smallfiles or connect a real database.");
+       }
+       
+       const desc = prompt("Enter Description:", "File Content");
+       const reader = new FileReader();
+       reader.onload = function(e) {
+       const newFile = {
+       id: 'file_' + Date.now(),
+       name: file.name, type: file.name.split('.').pop(),
+       desc: desc || "No desc",
+       date: new Date().toLocaleDateString('en-GB'),
+       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+       data: e.target.result // 
+       };
+       saveToStorage(subID, currentSection, newFile);
+       loadFilesForSection(subID, currentSection);
+       };
+       reader.readAsDataURL(file);
+       this.value = "";
+       }
+       });
+       }
+       // 
+       function saveToStorage(sub, sec, fileObj) {
+       try {
+       const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+       if (!db[sub]) db[sub] = {};
+       if (!db[sub][sec]) db[sub][sec] = [];
+       db[sub][sec].push(fileObj);
+       localStorage.setItem('FilesDB_v1', JSON.stringify(db));
+       } catch (e) { alert("Storage Full! (Demo limit reached). Clear browser data."); }
+       }
+       function loadFilesForSection(sub, sec) {
+       const grid = document.querySelector('.files-grid');
+       if (!grid) return;
+       grid.innerHTML = '';
+       
+       const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+       const files = (db[sub] && db[sub][sec]) ? db[sub][sec] : [];
+       if (files.length > 0) {
+       files.forEach(f => {
+       grid.innerHTML += `
+       <div class="file-card" id="${f.id}">
+       <div class="card-top"><i class="fa-solid fa-file-lines"></i></div>
+       <div class="card-bottom">
+       <div class="card-details">
+       <div class="info-row"><span class="label">Name:</span><span
+       class="value">${f.name}</span></div>
+       <div class="info-row"><span class="label">Desc:</span><span
+       class="value">${f.desc}</span></div>
+       <div class="info-row"><span class="label">Date:</span><span
+       class="value">${f.date}</span></div>
+       <div class="info-row"><span class="label">Time:</span><span
+       class="value">${f.time}</span></div>
+       </div>
+       <div class="card-actions">
+       <div class="file-badge">${f.type}</div>
+        <div class="menu-trigger" onclick="toggleMenu(event, '${f.id}')">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+        <div class="dropdown-menu" id="menu_${f.id}">
+        <div class="menu-item" onclick="viewFile('${sub}', '${sec}', '${f.id}')"><i
+       class="fa-solid fa-eye"></i> Open</div>
+        <div class="menu-item" onclick="shareFile('${f.name}')"><i class="fasolid
+       fa-share-nodes"></i> Share</div>
+        <a href="${f.data}" download="${f.name}" class="menu-item"><i
+       class="fa-solid fa-download"></i> Download</a>
+        <div class="menu-item" style="color:red;" onclick="deleteFile('${sub}',
+       '${sec}', '${f.id}')"><i class="fa-solid fa-trash"></i> Delete</div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>`;
+        });
+        } else {
+        grid.innerHTML = `<div style="width:100%; text-align:center; margin-top:50px;
+       color:#94a3b8;"><h3>No files yet. Click the pen to add!</h3></div>`;
+        }
+        }
+        // 
+        updatePageContent();
+        initCalendarNotification();
+        }); // End DOMContentLoaded
+        /* ==========================================
+        Global Functions ( )
+        ========================================== */
+        
+        // 1. (Fixed Menu Toggle)
+        window.toggleMenu = function(event, id) {
+        event.stopPropagation(); // 
+        // 
+        document.querySelectorAll('.dropdown-menu').forEach(m => {
+        if (m.id !== 'menu_' + id) m.classList.remove('show');
+        });
+        // 
+       const menu = document.getElementById('menu_' + id);
+        if (menu) menu.classList.toggle('show');
+        }
+        // 
+        window.onclick = function() {
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+        }
+        // 2. ( / / )
+        window.viewFile = function(sub, sec, id) {
+        const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+        const file = db[sub][sec].find(f => f.id === id);
+        if(!file) return;
+        
+        const viewer = document.getElementById('fileViewer');
+        const body = document.getElementById('viewerBody');
+        document.getElementById('viewerFileName').innerText = file.name;
+        body.innerHTML = ''; // 
+        const type = file.type.toLowerCase();
+        
+        // ) 
+        if(['jpg','png','jpeg','gif'].includes(type)) {
+        body.innerHTML = `<img src="${file.data}" style="width:100%; height:100%; objectfit:contain;">`;
+        }
+        // ) (!)
+        else if(['mp4','webm','ogg'].includes(type)) {
+        body.innerHTML = `<video controls autoplay style="width:100%; maxheight:100%;"><source
+       src="${file.data}" type="video/${type}"></video>`;
+        }
+        // ) (!)
+        else if(['mp3','wav'].includes(type)) {
+        body.innerHTML = `<div style="display:flex; justify-content:center; align-items:center;
+       height:100%;"><audio controls autoplay src="${file.data}"></audio></div>`;
+        }
+        // ) PDF
+        else if (type === 'pdf') {
+        body.innerHTML = `<iframe src="${file.data}" style="width:100%; height:100%;
+       border:none;"></iframe>`;
+        }
+       // ) 
+        else {
+        alert("This format cannot be previewed directly. Starting download...");
+        const a = document.createElement('a'); a.href = file.data; a.download = file.name; a.click();
+       return;
+        }
+        viewer.style.display = 'flex';
+        }
+        // ( ) ...
+        window.closeFileViewer = function() {
+        document.getElementById('fileViewer').style.display = 'none';
+        document.getElementById('viewerBody').innerHTML = ''; // 
+        }
+        window.shareFile = function(name) {
+        const cleanName = name.replace(/\s+/g, '-');
+        document.getElementById('shareLinkInput').value =
+       `https://CreativeVision/share/${cleanName}.com`;
+        document.getElementById('shareModal').classList.add('active');
+        }
+        window.copyShareLink = function() {
+        const inp = document.getElementById('shareLinkInput');
+        inp.select(); navigator.clipboard.writeText(inp.value);
+        document.getElementById('shareModal').classList.remove('active');
+        }
+        window.deleteFile = function(sub, sec, id) {
+        if(confirm("Delete file?")) {
+        const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+        db[sub][sec] = db[sub][sec].filter(f => f.id !== id);
+        localStorage.setItem('FilesDB_v1', JSON.stringify(db));
+        }
+        const card=document.getElementById(id);
+        if(card){
+            card.style.transition="all 0.3s ease";
+            card.style.transform="scale(0.9)";
+            card.style.opacity="0";
+            setTimeout(()=>{
+                card.remove();
+                const grid=document.querySelector('.files-grid');
+                if(grid&&grid.children.length===0){
+                    grid.innerHTML=`<div style="width:100%;
+                    text-align:center; margin-top:50px;
+                    color:--primary-color;"><h3>No files yet. Click the pen to add!</h3></div>`;
+                }
+            },300);
+        }
+        }
+        
+        // ( )
+        window.calDateInstance = new Date();
+        window.renderCalendar = function() {
+        const container = document.getElementById('calendarDays');
+        if(!container) return;
+        document.getElementById('calYear').innerText = window.calDateInstance.getFullYear();
+        document.getElementById('calMonth').innerText =
+       window.calDateInstance.toLocaleString('default',{month:'long'});
+       container.innerHTML = '';
+       ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => container.innerHTML += `<div
+       class="day-name">${d}</div>`);
+       const y = window.calDateInstance.getFullYear(), m = window.calDateInstance.getMonth();
+       const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
+       for(let i=0; i<firstDay; i++) container.innerHTML += `<div></div>`;
+       const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+       const today = new Date();
+       for(let d=1; d<=daysInMonth; d++) {
+       const dateKey = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+       const task = db[dateKey];
+       let dot = '';
+       const isToday = (d === today.getDate() && m === today.getMonth() && y ===
+       today.getFullYear());
+       if(task) {
+       const diff = Math.ceil((new Date(y,m,d) - today.setHours(0,0,0,0))/(1000*60*60*24));
+       let color = 'task-green';
+       if(diff === 2) color = 'task-red'; else if(diff === 1) color = 'task-yellow';
+       dot = `<div class="task-dot ${color}">${task.title}</div>`;
+       }
+       container.innerHTML += `<div class="calendar-day ${isToday?'today':''}"
+       onclick="openTaskModal('${dateKey}')"><span class="day-number">${d}</span>${dot}</div>`;
+       }
+       }
+       window.changeMonth = function(s) {
+       if(s===-1){const t=new
+       Date();if(window.calDateInstance.getMonth()===t.getMonth()&&window.calDateInstance.getFullYear()===t.getFullYear())return;}
+       window.calDateInstance.setMonth(window.calDateInstance.getMonth()+s); renderCalendar();
+       }
+       window.changeYear = function(s) {
+       if(window.calDateInstance.getFullYear()+s < new Date().getFullYear())return;
+       window.calDateInstance.setFullYear(window.calDateInstance.getFullYear()+s);
+       renderCalendar();
+       }
+       window.openTaskModal = function(key) {
+       window.selectedTaskKey = key;
+       const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+       document.getElementById('taskTitle').value = db[key] ? db[key].title : '';
+       document.getElementById('taskDesc').value = db[key] ? db[key].desc : '';
+       document.getElementById('taskModal').classList.add('active');
+       }
+       window.closeModal = function(e) { if(e.target.classList.contains('task-modal'))
+       document.getElementById('taskModal').classList.remove('active'); }
+       window.closeShareModal = function(e) { if(e.target.id === 'shareModal')
+       document.getElementById('shareModal').classList.remove('active'); }
+       
+       window.deleteTask = function() {
+       if(confirm("Delete task?")) {
+       const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+       delete db[window.selectedTaskKey];
+       localStorage.setItem('TasksDB', JSON.stringify(db));
+       document.getElementById('taskModal').classList.remove('active');
+       renderCalendar();
+       initCalendarNotification();
+       }
+       }
+       window.saveTask = function() {
+       const t = document.getElementById('taskTitle').value, d =
+       document.getElementById('taskDesc').value;
+       if(!t) return alert("Title required!");
+       const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+       db[window.selectedTaskKey] = { title: t, desc: d };
+       localStorage.setItem('TasksDB', JSON.stringify(db));
+       document.getElementById('taskModal').classList.remove('active');
+       renderCalendar();
+       initCalendarNotification();
+       }
+       window.initCalendarNotification = function() {
+       const links = document.querySelectorAll('.sidebar-nav li');
+       links.forEach(l => {
+       if(l.innerText.includes('Calendar')) {
+       l.style.pointerEvents = 'none';
+       if(!l.querySelector('.cal-badge')) l.innerHTML = `<i class="fa-solid fa-calendar-days"></i>
+       Calendar <span class="cal-badge" id="calBadge">${new Date().getDate()}</span>`;
+       }
+       });
+       const badge = document.getElementById('calBadge');
+       if(!badge) return;
+       const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+       const today = new Date(); today.setHours(0,0,0,0);
+       let s = 'normal';
+       for(let k in db) {
+       const diff = Math.ceil((new Date(k) - today)/(1000*60*60*24));
+       if(diff===0){s='green';break;}
+       if(diff===1 && s!=='green') s='yellow';
+       if(diff===2 && s!=='green' && s!=='yellow') s='red';
+       }
+       badge.className = 'cal-badge';
+       if(s!=='normal') badge.classList.add('badge-'+s);
+       }
+       </script>
+
+
+
+
+
+   <!--<script>
+        /* ======================================================
+        (Engine v2.0 - Final) 
+        ====================================================== */
+        // 1. 
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.replace('login.html');
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+        console.log("Subjects Engine Started...");
+        // 
+        let currentSection = 'Overview';
+        let calDate = new Date();
+        let selectedDateKey = null;
+        // 2. ( )
+        const subjectsInfo = {
+        'math2': {
+        name: 'Mathematics 2', code: 'MTH-021',
+        img: 'subjectsphoto/Math.jpeg',
+        desc: 'Advanced Calculus, Infinite Series, and Differential Equations.'
+        },
+        'physics2': {
+        name: 'Physics 2', code: 'PHY-022',
+        img: 'subjectsphoto/Physics (2).jpeg',
+        desc: 'Electricity, Magnetism, and Maxwells Equations.'
+        },
+        'mechanics2': { name: 'Mechanics 2', code: 'MEC-023',
+        img: 'subjectsphoto/Mechanics.jpeg',
+        desc: 'Dynamics andKinematics of rigid bodies.'
+        },
+        'drawing2': { name: 'Engineering Drawing 2', code: 'DRW-024',
+        img: 'subjectsphoto/Drawing.jpeg',
+        desc: 'AssemblyDrawing and Sections.' 
+        },
+        'production': { name: 'Production Tech', code: 'PRO-025', 
+        img: 'subjectsphoto/Production.jpeg', 
+        desc: 'ManufacturingProcesses.' 
+        },
+        'health': { name: 'Health & Population', code: 'HAP-026', 
+        img: 'subjectsphoto/Health.jpeg', 
+        desc: 'Public Healthconcepts.' 
+        },
+        'history': { name: 'History of Eng & Tech', code: 'HET-027', 
+        img: 'subjectsphoto/History.jpeg', 
+        desc: 'History of Engineering.' 
+        }
+        };
+        // 3. 
+        const themesMap = {
+        'math2': 'theme-math',
+        'physics2': 'theme-physics',
+        'mechanics2': 'theme-mechanics',
+        'drawing2': 'theme-drawing',
+        'production': 'theme-production',
+        'health': 'theme-health',
+        'history': 'theme-history'
+        };
+        // 4. 
+        const params = new URLSearchParams(window.location.search);
+        let subID = params.get('id');
+        if (!subID || !subjectsInfo[subID]) subID = 'math2'; // 
+        const currentSubject = subjectsInfo[subID];
+        // 5. 
+        const titleEl = document.getElementById('mainSubjectTitle');
+        const codeEl = document.getElementById('subjectCode');
+        if (titleEl) titleEl.innerText = currentSubject.name;
+        if (codeEl) codeEl.innerText = currentSubject.code;
+        const themeClass = themesMap[subID] || 'theme-math';
+        document.body.className = 'page-subjects ' + themeClass;
+        // ========================================================
+        // () 
+        // ========================================================
+        function updatePageContent() {
+        const gridContainer = document.querySelector('.files-grid');
+        const welcomeMsg = document.querySelector('.welcome-state');
+        const addBtn = document.getElementById('addFileBtn');
+        const headerPart = document.getElementById('dynamicHeaderPart');
+        // 
+        if (gridContainer) gridContainer.innerHTML = "";
+        if (welcomeMsg) welcomeMsg.style.display = 'none';
+        // 
+        if (headerPart) {
+        headerPart.innerHTML = `
+        <span class="breadcrumb-separator" style="margin:0 10px; color:#6b7280;">
+        <i class="fa-solid fa-chevron-right" style="font-size:0.8rem;"></i>
+        </span>
+        <span style="color:#4b7bff; font-weight:600;">${currentSection}</span>`;
+        }
+        // --- 1: (Tasks) ---
+        if (currentSection === 'Tasks') {
+        if (addBtn) addBtn.style.display = 'none'; // 
+        // 
+        gridContainer.innerHTML = `
+        <div class="tasks-container">
+        <div class="calendar-header">
+        <div class="cal-controls">
+        <button class="control-btn" onclick="changeYear(-1)"><i class="fa-solid fachevron-left"></i></button>
+        <span id="calYear">${calDate.getFullYear()}</span>
+        <button class="control-btn" onclick="changeYear(1)"><i class="fa-solid fachevron-right"></i></button>
+        </div>
+        <div class="cal-controls">
+        <button class="control-btn" onclick="changeMonth(-1)"><i class="fa-solid fachevron-left"></i></button>
+        <span id="calMonth" style="min-width:100px; textalign:center;">${calDate.toLocaleString('default',{ month: 'long' })}</span>
+        <button class="control-btn" onclick="changeMonth(1)"><i class="fa-solid fachevron-right"></i></button>
+        </div>
+        </div>
+        <div class="calendar-grid" id="calendarDays"></div>
+        </div>
+        <div class="task-modal" id="taskModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 style="margin-bottom:10px; color:var(--primary-color);">Add Task </h3>
+        <input type="text" id="taskTitle" placeholder="Task Title">
+        <textarea id="taskDesc" rows="3" placeholder="Details..."></textarea>
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button class="save-btn" onclick="saveTask()" style="flex:2;">Save Task</button>
+            <button class="delete-btn" onclick="deleteTask()" style="flex:1; background:red;
+            color:#fff; border:none;  Border-radius:12px; cursor:
+            pointer; font-weight:bold;">Delete</button>
+            </div>
+        </div>
+        </div>`;
+        renderCalendar(); // 
+        // --- 2: (Overview) ---
+        } else if (currentSection === 'Overview') {
+        if (addBtn) addBtn.style.display = 'none'; // 
+        
+        const imgSrc = currentSubject.img ||
+        'https://via.placeholder.com/800x300?text=No+Image';
+        
+        gridContainer.innerHTML = `
+        <div class="overview-container" style="width: 100%; animation: fadeIn 0.5s;">
+        <div class="subject-banner" style="width: 100%; height: 250px; border-radius: 15px;
+        overflow: hidden; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="subject-description" style="background: #fff; padding: 30px; borderradius:
+        15px; border-left: 5px solid var(--primary-color); Border-radius:12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+        <h2 style="color: #1e293b; margin-bottom: 15px;">About
+        ${currentSubject.name}</h2>
+        <p style="color: #64748b; line-height: 1.8; font-size: 1.1rem;">
+        ${currentSubject.desc || 'No description available for this subject.'}
+        </p>
+        </div>
+        </div>`;
+        // --- 3: () ---
+        } else {
+        if (addBtn) addBtn.style.display = 'flex'; // 
+        loadFilesForSection(subID, currentSection); // 
+        }
+        }
+        // 6. 
+        const sidebarLinks = document.querySelectorAll('.sidebar-nav li');
+        
+        sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+        // ( )
+        if(this.innerText.includes('Tools') || this.innerText.includes('3D') ||
+        this.innerText.includes('Calendar')) return;
+        // 
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        // 
+        currentSection = this.getAttribute('data-section') || this.innerText.trim();
+        updatePageContent(); 
+        });
+        });
+        // Overview
+        updatePageContent();
+        initCalendarNotification(); // 
+        // 7. 
+        const addBtn = document.getElementById('addFileBtn');
+        const fileInp = document.getElementById('fileInput');
+        if(addBtn && fileInp){
+        addBtn.addEventListener('click', function() { fileInp.click(); });
+        }
+        // (File Upload Logic)
+        if (fileInp) {
+        fileInp.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+        const desc = prompt("Enter Description for this file:", "Lecture Notes");
+        // (Base64) 
+        const reader = new FileReader();
+        reader.onload = function(e) {
+        const newFile = {
+        id: 'file_' + Date.now(),
+        name: file.name,
+        type: file.name.split('.').pop(),
+        desc: desc || "No description",
+        date: new Date().toLocaleDateString('en-GB'),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        data: e.target.result // 
+        };
+        // 
+         saveToStorage(subID, currentSection, newFile);
+         loadFilesForSection(subID, currentSection);
+         };
+         reader.readAsDataURL(file);
+         this.value = "";
+         }
+         });
+         }
+         /* ======================================================
+         (Helper Functions) - Scope Init
+         ====================================================== */
+         
+         // ) 
+         function saveToStorage(sub, sec, fileObj) {
+         try {
+         const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+         if (!db[sub]) db[sub] = {};
+         if (!db[sub][sec]) db[sub][sec] = [];
+         db[sub][sec].push(fileObj);
+         localStorage.setItem('FilesDB_v1', JSON.stringify(db));
+         } catch (e) { alert("Storage Full! Try smaller files."); }
+         }
+         function loadFilesForSection(sub, sec) {
+         const grid = document.querySelector('.files-grid');
+         if (!grid) return;
+         grid.innerHTML = ''; // 
+         const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+         const files = (db[sub] && db[sub][sec]) ? db[sub][sec] : [];
+         if (files.length > 0) {
+            files.forEach(f => {
+                    grid.innerHTML += `
+                    <div class="file-card" id="${f.id}">
+                        <div class="card-top"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="card-bottom">
+                            <div class="card-details">
+                                <div class="info-row"><span class="label">Name:</span><span class="value name-text" title="${f.name}">${f.name}</span></div>
+                                <div class="info-row"><span class="label">Desc:</span><span class="value" title="${f.desc}">${f.desc}</span></div>
+                                <div class="info-row"><span class="label">Date:</span><span class="value">${f.date}</span></div>
+                                <div class="info-row"><span class="label">Time:</span><span class="value">${f.time}</span></div>
+                            </div>
+                            <div class="card-actions">
+                                <div class="file-badge">${f.type}</div>
+                                <div class="menu-trigger" onclick="toggleMenu('${f.id}'')">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    <div class="dropdown-menu" id="menu_${f.id}">
+                                        <div class="menu-item" onclick="shareFile('${f.name}')"><i class="fa-solid fa-share-nodes"></i> Share</div>
+                                        <div class="menu-item" onclick="viewFile('${sub}', '${sec}', '${f.id}')"><i class="fa-solid fa-eye"></i> Open File</div>
+                                        <a href="${f.data}" download="${f.name}" class="menu-item" style="text-decoration:none; color:inherit;"><i class="fa-solid fa-download"></i> Download</a>
+                                        <div class="menu-item delete" onclick="deleteFile('${sub}', '${sec}', '${f.id}')"><i class="fa-solid fa-trash"></i> Delete</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+
+        } else {
+        grid.innerHTML = `<div style="text-align:center; margin-top:50px; color:#94a3b8;
+        width:100%;"><h3>No files yet. Click the pen to add! Click the pen to add!</h3></div>`;
+        }
+        }
+        updatePageContent();
+        initCalendarNotification();
+        function getFileColor(type) {
+        type = type.toLowerCase();
+        if (type === 'pdf') return '#ef4444';
+        if (['jpg', 'png', 'jpeg'].includes(type)) return '#3b82f6';
+        if (['doc', 'docx'].includes(type)) return '#2563eb';
+        return '#64748b';
+        }
+        }); // DOMContentLoaded
+        /* ======================================================
+        (window Functions)
+        HTML 
+        ====================================================== */
+        // 1. ( )
+        window.toggleMenu = function(id){
+            document.querySelectorAll('.dropdown-menu').forEach(m=>m.classList.remove('show'));
+            const menu=document.getElementById('menu_'+id);
+            if(menu) menu.classList.toggle('show')
+        }
+        window.onclick=function(e){
+            if(!e.target.closest('.menu-trigger')){
+                document.querySelectorAll('.dropdown-menu').forEach(m=>m.classList.remove('show'));
+            }
+        }
+        window.deleteFile = function(sub, sec, id) {
+        if (confirm("Delete file permanently?")) {
+        const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+        if (db[sub] && db[sub][sec]) {
+        db[sub][sec] = db[sub][sec].filter(f => f.id !== id);
+        localStorage.setItem('FilesDB_v1', JSON.stringify(db));
+        location.reload(); // 
+        }
+        }
+        }
+           /* ======================================================
+       دوال المعاينة والمشاركة الجديدة (Viewer & Share System) 
+       ====================================================== */
+
+    // 1. دالة فتح الملف في الموقع (بدل التحميل)
+    window.viewFile = function(sub, sec, id) {
+        const db = JSON.parse(localStorage.getItem('FilesDB_v1') || '{}');
+        // نجيب الملف من الداتابيس
+        const file = db[sub][sec].find(f => f.id === id);
+        
+        if (file) {
+            const viewer = document.getElementById('fileViewer');
+            const body = document.getElementById('viewerBody');
+            const title = document.getElementById('viewerFileName');
+            
+            title.innerText = file.name;
+            body.innerHTML = ''; // تنظيف
+
+            // لو صورة
+            if (['jpg', 'png', 'jpeg', 'gif'].includes(file.type.toLowerCase())) {
+                body.innerHTML = `<img src="${file.data}" style="width:100%; height:100%; object-fit:contain;">`;
+            } 
+            // لو PDF أو Text
+            else if (file.type.toLowerCase() === 'pdf' || file.type.toLowerCase() === 'txt') {
+                body.innerHTML = `<iframe src="${file.data}" style="width:100%; height:100%; border:none;"></iframe>`;
+            } 
+            // أي حاجة تانية (مش مدعومة للعرض المباشر)
+            else {
+                alert("This file type cannot be previewed. Downloading instead...");
+                const link = document.createElement('a');
+                link.href = file.data;
+                link.download = file.name;
+                link.click();
+                return;
+            }
+
+            // إظهار الشاشة
+            viewer.style.display = 'flex';
+        }
+    }
+
+    window.closeFileViewer = function() {
+        document.getElementById('fileViewer').style.display = 'none';
+        document.getElementById('viewerBody').innerHTML = ""; // عشان نخفف الحمل
+    }
+
+            // 2. دالة المشاركة (توليد اللينك الاحترافي)
+    window.shareFile = function(fileName) {
+        // تنظيف اسم الملف من المسافات عشان اللينك يبقى سليم
+        const cleanName = fileName.replace(/\s+/g, '-');
+        
+        // الفورمات اللي أنت طلبته بالظبط
+        const fakeLink = `https://CreativeVision/share/${cleanName}.com`;
+        
+        // نحط اللينك في الـ Input
+        const input = document.getElementById('shareLinkInput');
+        input.value = fakeLink;
+        
+        // نفتح المودال
+        document.getElementById('shareModal').classList.add('active');
+    }
+
+    window.copyShareLink = function() {
+        const input = document.getElementById('shareLinkInput');
+        
+        // نسخ للنص
+        input.select();
+        input.setSelectionRange(0, 99999); // للموبايل
+        navigator.clipboard.writeText(input.value);
+        
+        // تغيير شكل الزرار عشان يعرف إنه نسخ
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.innerHTML;
+        
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+        btn.style.background = '#22c55e';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.background = '#38bdf8';
+            document.getElementById('shareModal').classList.remove('active'); // نقفل المودال
+        }, 1500);
+    }
+
+    window.closeShareModal = function(e) {
+        if (e.target.id === 'shareModal') {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+    }//alert("Link for " + name + " copied!"); 
+        window.onclick = function(e) { if (!e.target.closest('.menu-trigger'))
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show')); }
+        // 2. (Calendar Functions)
+        window.calDateInstance = new Date(); // 
+        window.renderCalendar = function() {
+        const daysContainer = document.getElementById('calendarDays');
+        const yearSpan = document.getElementById('calYear');
+        const monthSpan = document.getElementById('calMonth');
+        if (!daysContainer) return;
+        yearSpan.innerText = window.calDateInstance.getFullYear();
+        monthSpan.innerText = window.calDateInstance.toLocaleString('default', { month: 'long' });
+        daysContainer.innerHTML = '';
+         ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => daysContainer.innerHTML += `<div
+        class="day-name">${d}</div>`);
+         const y = window.calDateInstance.getFullYear();
+         const m = window.calDateInstance.getMonth();
+         const firstDay = new Date(y, m, 1).getDay();
+         const daysInMonth = new Date(y, m + 1, 0).getDate();
+         for (let i = 0; i < firstDay; i++) daysContainer.innerHTML += `<div></div>`;
+         const tasksDB = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+         const today = new Date();
+         for (let d = 1; d <= daysInMonth; d++) {
+         const dateKey = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+         const task = tasksDB[dateKey];
+         let dot = '';
+         
+         const isToday = (d === today.getDate() && m === today.getMonth() && y ===
+        today.getFullYear());
+         if (task) {
+         const tDate = new Date(y, m, d);
+         const diff = Math.ceil((tDate - today.setHours(0,0,0,0)) / (1000*60*60*24));
+         let color = 'task-green';
+         if (diff === 2) color = 'task-red';
+         if (diff === 1) color = 'task-yellow';
+         dot = `<div class="task-dot ${color}">${task.title}</div>`;
+         }
+         daysContainer.innerHTML += `<div class="calendar-day ${isToday?'today':''}"
+        onclick="openTaskModal('${dateKey}')"><span class="day-number">${d}</span>${dot}</div>`;
+         }
+         }
+         window.changeMonth = function(s) {
+        window.calDateInstance.setMonth(window.calDateInstance.getMonth() + s); renderCalendar(); }
+         window.changeYear = function(s) {
+         if(window.calDateInstance.getFullYear() + s < new Date().getFullYear()) return;
+         window.calDateInstance.setFullYear(window.calDateInstance.getFullYear() + s);
+         renderCalendar();
+        }
+        window.openTaskModal = function(key) {
+        window.selectedTaskKey = key;
+        const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+        document.getElementById('taskTitle').value = db[key] ? db[key].title : '';
+        document.getElementById('taskDesc').value = db[key] ? db[key].desc : '';
+        document.getElementById('taskModal').classList.add('active');
+        }
+        window.closeModal = function(e) { if (e.target.classList.contains('task-modal'))
+        document.getElementById('taskModal').classList.remove('active'); }
+        window.deleteTask=function(){
+            if(!window.selectedTaskKey) return;
+            if(confirm("Are you sure you want to delet this task?")){
+                const db=JSON.parse(localStorage.getItem('TasksDB')||'{}');
+                if(db[window.selectedTaskKey]){
+                    delete db[window.selectedTaskKey];
+                    localStorage.setItem('TasksDB',JSON.stringify(db));
+                }
+                document.getElementById('tasksModal').classList.remove('active');
+                renderCalendar();
+                initCalendarNotification();
+            }
+        }
+        window.saveTask = function() {
+        const title = document.getElementById('taskTitle').value;
+        const desc = document.getElementById('taskDesc').value;
+        if (!title) return alert("Title required!");
+
+        const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+        db[window.selectedTaskKey] = { title, desc };
+        localStorage.setItem('TasksDB', JSON.stringify(db));
+        
+        document.getElementById('taskModal').classList.remove('active');
+        renderCalendar();
+        initCalendarNotification(); // 
+        }
+        // 3. 
+        window.initCalendarNotification = function() {
+        const links = document.querySelectorAll('.sidebar-nav li');
+        links.forEach(l => {
+        if (l.innerText.includes('Calendar')) {
+        l.style.cursor = 'default';
+        l.style.pointerEvents = 'none';
+        if (!l.querySelector('.cal-badge')) {
+        l.innerHTML = `<i class="fa-solid fa-calendar-days"></i> Calendar <span class="calbadge"
+        id="calBadge">${new Date().getDate()}</span>`;
+        }
+        }
+        });
+        
+        const badge = document.getElementById('calBadge');
+        if (!badge) return;
+        
+        const db = JSON.parse(localStorage.getItem('TasksDB') || '{}');
+        const today = new Date(); today.setHours(0,0,0,0);
+        let status = 'normal';
+        
+        for (let k in db) {
+        const diff = Math.ceil((new Date(k) - today) / (1000*60*60*24));
+        if (diff === 1) { status = 'green'; break; }
+        if (diff === 2 && status !== 'green') status = 'yellow';
+        if (diff === 0 && status !== 'green' && status !== 'yellow') status = 'red';
+        }
+        
+        badge.className = 'cal-badge';
+        if (status !== 'normal') badge.classList.add('badge-'+status);
+        }
+        </script>-->
+
+<div class="file-viewer-overlay" id="fileViewer">
+    <div class="viewer-header">
+        <span id="viewerFileName" style="font-size: 1.2rem;">File Name</span>
+        <button class="close-viewer-btn" onclick="closeFileViewer()">&times;</button>
+    </div>
+    <div class="viewer-content" id="viewerBody"></div>
+</div>
+
+<div class="task-modal" id="shareModal" onclick="closeShareModal(event)">
+    <div class="share-box-content" onclick="event.stopPropagation()">
+        <h3 style="color:#0f172a; margin-bottom:10px;">Share File </h3>
+        <p style="color:#64748b; font-size:0.9rem;">Copy this link to share the file directly.</p>
+        
+        <div class="share-link-wrapper">
+            <input type="text" class="share-link-text" id="shareLinkInput" readonly>
+            
+            <button class="copy-btn" onclick="copyShareLink()">
+                <i class="fa-regular fa-copy"></i> Copy
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!--الكود اللي أنا شغال عليه قبل التعديل-->
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision Subjects</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css>
+    <link href="https://fonts.googleapis.com/css2?familyPoppins:wght@300;400;500;600&displayswap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="hero.png">
+</head>
+<body class="page-subjects">
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="logo-box">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2>Creative<span>Vision</span></h2>
+                </a>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="active"><i class="fa-solid fa-house"></i> Overview</li>
+                <li><i class="fa-solid fa-person-chalkboard"></i> Lectures</li>
+                <li><i class="fa-solid fa-users-viewfinder"></i>Sections</li>
+                <li><i class="fa-solid fa-file-pdf"></i> Assignments</li>
+                <li><i class="fa-solid fa-tv"></i> Presentations</li>
+                <li><i class="fa-solid fa-cube"></i> 3D Simulation</li>
+                <li><i class="fa-solid fa-folder-open"></i> Projects</li>
+                <li><i class="fa-solid fa-toolbox"></i> Tools</li>
+                <li><i class="fa-solid fa-toolbox"></i> Tasks</li>
+                <li><i class="fa-solid fa-toolbox"></i> Calender</li>
+
+            </ul>
+            </aside>
+
+        <main class="main-wrapper">
+            
+            <header class="top-header">
+                
+                <div class="subject-info">
+                    <h2 id="mainsubjectTitle">Mathematics 2</h2>
+                    <span class="badge" id="subjectCode">MTH-102</span>
+                </div>
+                
+                <nav class="header-nav">
+                    <a href="index.html">Home</a>
+                    <div class="dropdown" >
+                        <a class="active-link">Subjects</a>
+                        <div class="dropdown-content">
+                            <a href="subjects.html?id=math2">Mathematics 2</a>
+                            <a href="subjects.html?id=physics2">Physics 2</a>
+                            <a href="subjects.html?id=mechanics2">Mechanics 2</a>
+                            <a href="subjects.html?id=drawing2">Drawing2</a>
+                            <a href="subjects.html?id=production">Production Tech</a>
+                            <a href="subjects.html?id=health">Health&Population</a>
+                            <a href="subjects.html?id=history">History-Eng&Tech</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="user-profile">
+                    <a href="profile&dashboard.html"><img src="hero.png" alt="Profile" class="avatar"></a>
+                </div>
+            </header>
+
+            <div class="content-scrollable" id="dynamicContent">
+                
+                <div class="welcome-state">
+                    <div class="icon-container">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h1>Select Content</h1>
+                    <p>Choose a category from the sidebar.</p>
+                </div>
+                </div>
+        </main>
+    </div>
+    <script>
+        if(localStorage.getItem('isLoggedIn')!=='true'){
+                window.location.replace('login.html')
+            }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            //1.قاعده بيانات المواد (اعدل فيها الأسماء أو الأكواد)
+            const subjectsDB={
+                'math2':{name:'Mathematics2',code:'MTH-021'},
+                'physics2':{name:'Physics2',code:'PHY-022'},
+                'mechanics2':{name:'Mechanics 2',code:'MTH-023'},
+                'drawing2':{name:'Drawing2',code:'MTH-024'},
+                'math2':{name:'Mathematics2',code:'MTH-025'},
+                'math2':{name:'Mathematics2',code:'MTH-026'},
+                'math2':{name:'Mathematics2',code:'MTH-027'},
+            };
+            //2.هنا قراءة المادة من الرابط اللي اختارناها من صفحة الهوم وهيبقا في تعديل عشان نضيف لو اخترت من صفحة المواد نفسها
+            const params=new
+            URLSearchParams(window.location.search);
+            //const subID=params.get('id') 'math2';
+            const currentSubject=subjectsDB[subID];
+            //3.تحديث اسم الماده و الكود
+            if(currentSubject){
+                document.getElementById('mainsubjectTitle').innerText=currentSubject.name;
+                document.getElementById('subjectCode').innerText=currentSubject.code;
+            }
+            //4.تشغيل القايمه الجانبية لتغيير المحتوى
+            const sidebarLinks=
+            document.querySelectorAll('.sidebar-nav li');
+            const contentArea=
+            document.getElementById('dynamicContent');
+            const headerTitle=
+            document.getElementById('sectionName');
+            sidebarLinks.forEach(link =>{
+                link.addEventListener('click',function(){
+                    sidebarLinks.forEach(I=>I.classList.remove('active'));
+                    this.classList.add('active');
+                    const sectionName=this.innerText.trim();
+                    if(headerTitle)headerTitle.innerText=sectionName;
+                    //تغيير المحتوى هنا اقدر احط منطق ظهور الملفات
+                    contentArea.innerHTML=`
+                    <div class="welcome-state">
+                        <div class="icon-container"><i class="fa-solid fa-folder-open"></i></div>
+                        <h2>${currentSubject.name}-${sectionName}</h2>
+                        <p>Content for ${sectionName}will appear hear.</p>
+                        </div>;`
+                });
+            });
+        });
+    </script>
+</body>
+</html>-->
+
+
+<!--كود جافا سكريبت شغال نوعا ما-->
+    <!--<script>
+        if(localStorage.getItem('isLoggedIn')!=='true'){
+                window.location.replace('login.html')
+            }
+        document.addEventListener('DOMContentLoaded', function(){
+            console.log("Subjects Engine Started...");
+            const subjectsInfo={
+                'math2':{name:'Mathematics 2', code:'MTH-021'},
+                'physics2':{name:'Physics 2', code:'PHY-022'},
+                'mechanics2':{name:'Mechanics 2', code:'MEC-023'},
+                'drawing2':{name:'Engineering Drawing 2', code:'DRW-024'},
+                'production':{name:'Production Tech', code:'PRO-025'},
+                'health':{name:'Health&Population', code:'HAP-026'},
+                'history':{name:'History-Eng&Tech', code:'HET-027'},
+            };
+
+                        // 1. قاموس الثيمات (ربط المادة بالكلاس بتاعها)
+            //const themesMap = {
+            //'math2': 'theme-math',
+            //'physics2': 'theme-physics',
+            //'mechanics2': 'theme-mechanics',
+            //'drawing': 'theme-drawing',
+            //'production': 'theme-production',
+            //'health': 'theme-health',
+            //'history': 'theme-history'
+            //};
+
+2.// تطبيق الثيم على الجسم (Body)
+            //const themeClass = themesMap[subID] || 'theme-math'; // لو مش معروفة خليها ماث
+            //document.body.className='page-subjects'+'themeClass'
+
+
+            const params=new
+            URLSearchParams(window.location.search);
+            let subID=params.get('id');
+            if(!subID||!subjectsInfo[subID]){
+                subID='math2';
+            }
+            const currentSubject=subjectsInfo[subID];
+            const titleEl=document.getElementById('mainSubjectTitle');
+            const codeEl=document.getElementById('subjectCode');
+            if(titleEl)titleEl.innerText=currentSubject.name;
+            if(codeEl)codeEl.innerText=currentSubject.code;
+            //تشغيل القايمه الجانبية
+            const sidebarLinks=document.querySelectorAll('.sidebar-nav li');
+            const headerDynamcPart=document.getElementById('dynamicHeaderPart');
+            const addBtn=document.getElementById('addContentBtn');
+            const contentArea=document.getElementById('dynamicContent');
+            sidebarLinks.forEach(link=>{
+                link.addEventListener('click', function(){
+                    //1.تجاهل الأدوات لأن ليها وظيفة تانية
+                    if(this.innerText.includes('Tools'))return;
+                    if(this.innerText.includes('Calendar'))return;
+                    //2.Active classتفعيل الزرار
+                    sidebarLinks.forEach(I=>I.classList.remove('active'));
+                    this.classList.add('active');
+                    //3.قراءة القسم المختار
+                    const sectionName=this.getAttribute('data-section')||this.innerText.trim();
+                    //4.تحديث العنوان الفرعي في الهيدر
+                    if(headerDynamcPart){
+                        headerDynamcPart.innerHTML=`
+                        <span class="breadcrumb-separator"
+                        style="margin:0 10px; color:#6b7280;"><i class="fa-solid fa-chevron-right" style="font-size:0.8rem;"></i></span>
+                        <span style="color:#4b7bff; font-weight:600;">${sectionName}</span>`
+                    } 
+                    //5.التحكم في زرار القلم
+                    if([' Lectures',' Sections','Assignments','Projects','Presentations','3D Simulation'].includes(sectionName)){
+                        if(addBtn){
+                            addBtn.style.display='inline-block'
+                            addBtn.onclick=()=>triggerFileUpload(subID,sectionName);
+                        }
+                        else{
+                            if(addBtn)addBtn.style.display='none';
+                        }
+                    }
+                    renderContent(subID,sectionName);
+                });
+            });
+            //دالة عرض المحتوى
+            function renderContent(id,section){
+                const db=JSON.parse(localStorage.getItem('subjectsDB')||'{}');
+                const items=(db[id]&&db[id][section])? db[id][section]:[];
+                //تنظيف المنطقة
+                if(items.lenght===0){
+                    contentArea.innerHTML=`
+                    <div class="welcome-state"
+                    style="text-align:center; margin-top:50px; opacity:0.7;">
+                        <i class="fa-solid fa-folder-open"
+                         style="font-size:4rem; color:#374151; margin-bottom:
+                         15px;"></i>
+                        <h2>${section} Area</h2>
+                        <p>No Content added yet.</p>
+                        ${[' Lectures',' Sections','Assignments'].includes(section)? '<p style="color:#38bdf8; font-size:0.9rem;">Click the pen icon <i class="fa-solid fa-pen"></i>to add files.</p>' :""}</div>`
+                }
+                else{
+                    let html='<div style="display:flex; flex-wrap:wrap; gap:20px;">';
+                        items.forEach(item=>{
+                            html+=`<div style=background:#aaa; padding:
+                            20px; border-radius:8px;height:200px width:300px; text-align:center;
+                             border:1px solid #374151; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                             <i class="fa-solid fa-file-lines" style="font-size:3rem; color:#fff; margin-bottom:15px;"></i>
+                             <h4 style="color:#fff; font-size:
+                             1rem; margin-bottom:10px; overflow:hidden;
+                              text-overflow:ellipsis; white-space:nowrap;" title="${item.name}">${item.name}</h4>
+                              <a href="${item.url}" target="_blank" style="display:inline-block; padding:5px 15px; border:1px solid #38bdf8; color:#38bdf8;
+                               text-decoration:none; border-radius:5px; font-size:0.8rem; transition:0.3s;">Open File</a>
+                                </div>`;
+                        });
+                        contentArea.innerHTML=html+'</div>';
+                }
+            }
+            // و) دالة رفع الملفات (Upload Logic)
+        function triggerFileUpload(id, section) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '*/*'; // يقبل كل أنواع الملفات
+            
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // إنشاء رابط للملف (Blob URL)
+                const url = URL.createObjectURL(file);
+                
+                // الحفظ في قاعدة البيانات المحلية
+                const db = JSON.parse(localStorage.getItem('subjectsDB') || '{}');
+                
+                // التأكد من الهيكل
+                if (!db[id]) db[id] = {};
+                if (!db[id][section]) db[id][section] = [];
+                
+                // إضافة الملف
+                db[id][section].push({
+                    Name: file.name,
+                    url: url,
+                    date: new Date().toLocaleDateString()
+                });
+                
+                localStorage.setItem('subjectsDB', JSON.stringify(db));
+                
+                // تحديث العرض فوراً
+                renderContent(id, section);
+            };
+            
+            // فتح نافذة اختيار الملفات
+            input.click();
+        }
+
+        // تشغيل أول عنصر في القائمة تلقائياً (Overview)
+        if(sidebarLinks.length > 0) {
+            // بنعمل كليك على أول عنصر عشان يحمل الصفحة الافتراضية
+            sidebarLinks[0].click(); 
+            // أو ممكن نسيب شاشة الترحيب زي ما هي، براحتك.
+             // لو عايز Overview يفتح علطول شيل علامة الـ // من السطر اللي فات
+        }
+        });
+       </script>-->

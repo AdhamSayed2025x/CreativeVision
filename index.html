@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision Home</title>
+    <!-- link icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="hero.png">
+
+    <!-- Link file css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+    <div class="hero">
+        <div class="contanier">
+
+            <nav>
+                <a href="index.html" class="logo"><!--<img src="logo.png" alt="logo">--> Creative<span>Vision</span></a>
+                <div class="nav-links">
+                    <a class="active" href="index.html">Home</a>
+                    <a href="About.html">About</a>
+                       <!--هنا الكود الخاص بالقايمه المنسدلة الخاصة بالمواد بس -->
+                    <div class="dropdown">
+                        <a style="cursor: pointer;" class="active-link">Subjects <i class="fa-solid fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="subjects.html?id=math2">Mathematics 2</a>
+                            <a href="subjects.html?id=physics2">Physics 2</a>
+                            <a href="subjects.html?id=mechanics2">Mechanics 2</a>
+                            <a href="subjects.html?id=drawing2">Drawing2</a>
+                            <a href="subjects.html?id=production">Production Tech</a>
+                            <a href="subjects.html?id=health">Health&Population</a>
+                            <a href="subjects.html?id=history">History-Eng&Tech</a>
+                        </div>
+
+                    </div>
+                    <a href="profile&dashboard.html"><img src="hero.png" alt=""></a>
+                    
+                </div>
+            </nav>
+
+            <div class="content">
+                <div class="div-text">
+                    <h4>Hello I'm</h4>
+                    <h1>Adham Sayed</h1>
+                    <span>Engineering Student</span>
+                    <!--<div class="social-link">
+                        <a href="https://x.com/adhamsayed75267?s=08"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/adham_bn_sayed77?igsh=bmlvczJuZnh4dTA3"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/201551866326"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>-->
+                </div>
+
+                <div class="div-img">
+                    <img src="hero.png" alt="">
+                </div>
+            </div>
+        </div>
+        <script>
+            if(localStorage.getItem('isLoggedIn')!=='true'){
+                window.location.replace('login.html');
+            }
+            function togglePopup(popupId) {
+    document.querySelectorAll('.contact-popup').forEach(p => p.classList.remove('show'));
+    const popup = document.getElementById(popupId);
+    if(popup) popup.classList.toggle('show');
+}
+
+window.onclick = function(event) {
+    if (!event.target.closest('.contact-item')) {
+        document.querySelectorAll('.contact-popup').forEach(p => p.classList.remove('show'));
+    }
+}
+        </script>
+    </div>
+
+
+
+    <footer class="main-footer">
+        <div class="footer-section left">
+            <span>&copy; Creative_Vision</span>
+        </div>
+
+
+
+        <div class="footer-section right-contact">
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('twitter-popup')">
+                    <i class="fa-brands fa-twitter"></i>
+                    
+                </div>
+                <div id="twitter-popup" class="contact-popup">
+                    <a href="https://x.com/adhamsayed75267?s=08">AdhamSayed</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('instagram-popup')">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div id="instagram-popup" class="contact-popup">
+                    <a href="https://www.instagram.com/adham_bn_sayed77?igsh=bmlvczJuZnh4dTA3">AdhamSayed</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('wa-popup')">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div id="wa-popup" class="contact-popup">
+                    <a href="https://wa.me/201551866326">AdhamSayed</a>
+                    <a href="https://wa.me/201553237767">AdhamSayed2</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="footer-section far-right">
+            <small>Developed By:</small>
+            <p>BIMBO</p>
+        </div>
+    </footer>
+
+
+
+
+</body>
+</html>

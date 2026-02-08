@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision About</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css>
+    <link rel="icon" type="image/png" href="hero.png" style="width: 20px; height: 20px; border-radius: 50%;">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-about">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Creative<span>Vision</span></a>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <div class="dropdown">
+                <a href="#"style="cursor: pointer;">Subjects <i class="fa-solid fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="subjects.html?id=math2">Mathematics 2</a>
+                    <a href="subjects.html?id=physics2">Physics 2</a>
+                    <a href="subjects.html?id=mechanics2">Mechanics 2</a>
+                    <a href="subjects.html?id=drawing2">Engineering Drawing 2</a>
+                    <a href="subjects.html?id=production">Production Tech</a>
+                    <a href="subjects.html?id=health">Health&Population</a>
+                    <a href="subjects.html?id=history">History-Eng&Tech</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="profile&dashboard.html" class="profile-icon">
+            <img src="hero.png"  alt="Profile">
+        </a>
+    </nav>
+
+    <section class="about-container">
+        
+        <div class="about-text">
+            <h4 class="subtitle">WHO AM I?</h4>
+            <h1>Eng. Adham Sayed</h1>
+            <h3 class="role">Engineering Student</h3>
+            
+            <p class="bio">
+                I am a passionate Engineering Student dedicated to merging technical concepts with modern web technologies. 
+                My goal is to build smart systems and creative solutions that make learning and engineering easier.
+                <br><br>
+                "Creative Vision" is my personal platform to showcase projects, share knowledge, and document my journey in the world of Engineering.
+            </p>
+
+           <!--<div class="skills-wrapper">
+                <span class="skill-tag">Full-Stack Web</span>
+                <span class="skill-tag">Engineering Design</span>
+                <span class="skill-tag">Problem Solving</span>
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">3D Modeling</span>
+            </div>-->
+
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <div class="about-image">
+            <div class="image-frame">
+                <img src="hero.png" alt="Adham Sayed">
+            </div>
+        </div>
+
+    </section>
+    <script>
+          if(localStorage.getItem('isLoggedIn')!=='true'){
+                window.location.replace('login.html');
+            }
+    </script>
+
+</body>
+</html>

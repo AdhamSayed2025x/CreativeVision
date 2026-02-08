@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #welcomeScreen{
+            position: fixed; top: 0; left: 0;width: 100%; height: 100%;
+            background-color: #000;
+            display: none;
+            justify-content: center; align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+        .typing-text{
+            color: #fff;
+            font-size: 25px;
+            font-weight: bold;
+            border-right: 4px solid #38bdf8;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 4s steps(30,end) forwards,blink 0.75s step-end infinite;
+        }
+        @keyframes typing{
+            from{width: 0;}
+            to{width: 100%;}
+        }
+        @keyframes blink{
+            from,to{border-color: transparent;}
+            50%{border-color: #38bdf8;}
+        }
+        .fade-out{animation: fadeOut 1s ease forwards;}
+        @keyframes fadeOut{to{opacity: 0; visibility: hidden;}}
+    </style>
+</head>
+<body class="page-login">
+    <div class="floating-bg">
+        <i class="fa-solid fa-calculator"></i>
+        <i class="fa-solid fa-flask"></i>
+        <i class="fa-solid fa-atom"></i>
+        <i class="fa-solid fa-microchip"></i>
+        <i class="fa-solid fa-gear"></i>
+        <i class="fa-solid fa-ruler-combined"></i>
+        <i class="fa-solid fa-code"></i>
+        <i class="fa-solid fa-lightbulb"></i>
+        <i class="fa-solid fa-rocket"></i>
+        <i class="fa-solid fa-laptop-code"></i>
+    </div>
+
+    <div class="wrapper">
+        <form action="" id="loginForm">
+            <h1>Login With Creative_Vision</h1>
+            <div class="profile-img-wrapper">
+                <img src="hero.png" alt="profile-img">
+            </div>
+            <div class="input-box">
+                <input type="text" placeholder="User_Name" required id="username">
+                <i class="fa-regular fa-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="password" placeholder="password" required id="password">
+                <i class="fa-solid fa-lock" id="togglePassword" style="cursor: pointer;"></i>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <!--<a href="">سياسة الاستخدام</a>-->
+        </form>
+
+
+        <div id="welcomeScreen">
+            <div class="typing-text">Welcome back Eng/ Adham Sayed</div>
+        </div>
+
+
+
+        <script>
+            // كود دالة إظهار وإخفاء الباسوورد (زي ما هو متغيرش)
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordField = document.getElementById('password');
+        
+            togglePassword.addEventListener('click', function() {
+                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                this.classList.toggle('fa-lock');
+                this.classList.toggle('fa-lock-open');
+            });
+        
+            // كود فورم تسجيل الدخول
+            const form = document.getElementById('loginForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userIn = document.getElementById('username').value.trim();
+                const passIn = document.getElementById('password').value.trim();
+        
+                if (userIn === "AdhamSayed" && passIn === "2052006") {
+                    localStorage.setItem('isLoggedIn', 'true');
+        
+                    //  التعديل الجديد (شاشة الترحيب) 
+                    
+                    // 1. استدعاء الشاشة وإظهارها
+                    const splash = document.getElementById('welcomeScreen');
+                    splash.style.display = 'flex';
+        
+                    // 2. تأخير الانتقال لمدة 6 ثواني (6000 مللي ثانية)
+                    setTimeout(() => {
+                        // روح لصفحة المواد (أو غيرها لـ index.html لو حابب)
+                        window.location.href = 'index.html'; 
+                    }, 6000);
+        
+                    //  نهاية التعديل 
+                    
+                } else {
+                    // (اختياري) رسالة لو البيانات غلط
+                    alert("Wrong Username or Password!");
+                }
+            });
+        </script>
+        
+
+
+
+        <!--<script>
+            //كود دالة تسجيل الدخول +هيتم التعديل عليها عشان الباسوورد يظهر ويختفي//
+            const togglePassword=document.getElementById('togglePassword');
+            const passwordField=document.getElementById('password');
+            togglePassword.addEventListener('click', function(){
+                const type=passwordField.getAttribute('type')==='password'? 'text':'password';
+                passwordField.setAttribute('type',type);
+                this.classList.toggle('fa-lock');
+                this.classList.toggle('fa-lock-open')
+            })
+const form=document.getElementById('loginForm');
+form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const userIn=
+    document.getElementById('username').value.trim();
+    const passIn=
+    document.getElementById('password').value.trim();
+    if(userIn==="AdhamSayed"&&passIn==="20250003"){
+        localStorage.setItem('isLoggedIn','true');
+        const splash=document.getElementById('welcomeScreen');
+        splash.style.display='flex';
+        setTimeout(()=>{
+            window.location.href='index.html';6000
+        });
+        //window.location.href='index.html';
+    }
+});
+        </script>-->
+    </div>
+</body>
+</html>

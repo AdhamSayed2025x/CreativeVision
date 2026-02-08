@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Vision Profile</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="hero.png">
+</head>
+<body class="page-profile">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Creative<span>Vision</span></a>
+        <!--<div class="logo">Creative<span>Vision</span></div>-->
+        <ul class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+                <div class="dropdown">
+                    <a style="cursor: pointer;">Subjects <i class="fa-solid fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="subjects.html?id=math2">Mathematics 2</a>
+                        <a href="subjects.html?id=physics2">Physics 2</a>
+                        <a href="subjects.html?id=mechanics2">Mechanics 2</a>
+                        <a href="subjects.html?id=drawing2">Drawing2</a>
+                        <a href="subjects.html?id=productiontechnology">Production Tech</a>
+                        <a href="subjects.html?id=healthandpopulation">Health&Population</a>
+                        <a href="subjects.html?id=historyofengineeringandtechnology">History-Eng&Tech</a>
+                    </div>
+                </div>
+            </div>
+            <a href="profile&dashboard.html"class="active">Profile</a>
+
+        </ul>
+    </nav>
+
+    <div class="profile-container">
+        
+        <div class="profile-header">
+            <img src="hero.png" alt="Profile" class="profile-avatar" id="profileImg">
+            <div class="user-details">
+                <h1 id="profileName">Adham Sayed</h1>
+                <div style="display: flex; gap: 10px;">
+                    <span id="profileID">ID: 20250003</span>
+                    <span>Department: Engineering</span>
+                    <span id="profileLevel" style="background: #000000; color: #ffffff; border: none;">Level 1</span>
+                </div>
+            </div>
+             <div class="action-buttons" style="margin-left: auto; display: flex; gap: 10px;">
+                    <button class="edit-btn" id="editProfileBtn"><i class="fa-solid fa-pen"></i>Edit</button>
+                    <button  class="logout-btn" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+                </div>
+        </div>
+<!--
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="stat-info">
+                    <h3>3.85</h3>
+                    <p>Current CGPA</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div class="stat-info">
+                    <h3>5</h3>
+                    <p>Enrolled Courses</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3>26</h3>
+                    <p>Credit Hours Done</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="stat-info">
+                    <h3>92%</h3>
+                    <p>Attendance Rate</p>
+                </div>
+            </div>
+        </div>
+-->
+        <h2 style="margin-bottom: 20px;">Current Semester Courses ==></h2>
+        <table class="courses-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Credit Hours</th>
+                    <th>Exam Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MTH-021</td>
+                    <td>Mathematics 2</td>
+                    <td>4Hrs</td>
+                    <td>3Hrs</td>
+                    <td class="status-pending">In Progress</td>
+                </tr>
+                <tr>
+                    <td>PHY-022</td>
+                    <td>Physics 2</td>
+                    <td>4Hrs</td>
+                    <td>3Hrs</td>
+                    <td class="status-pending">In Progress</td>
+                </tr>
+                <tr>
+                    <td>MEC-023</td>
+                    <td>Mechanics 2</td>
+                    <td>4Hrs</td>
+                    <td>2Hrs</td>
+                    <td class="status-pending">In Progress</td>
+                </tr>
+                <tr>
+                    <td>DRW-024</td>
+                    <td>Engineering Drawing</td>
+                    <td>5Hrs</td>
+                    <td>4Hrs</td>
+                    <td class="status-pass">Submitted</td>
+                </tr>
+                <tr>
+                    <td>PRO-025</td>
+                    <td>Production Technology</td>
+                    <td>5Hrs</td>
+                    <td>2Hrs</td>
+                    <td class="status-pass">Submitted</td>
+                </tr>
+                <tr>
+                    <td>HAP-026</td>
+                    <td>Health and Population</td>
+                    <td>2Hrs</td>
+                    <td>2Hrs</td>
+                    <td class="status-pass">Submitted</td>
+                </tr>
+                <tr>
+                    <td>HET-027</td>
+                    <td>History of Eng&Tech</td>
+                    <td>2Hrs</td>
+                    <td>2Hrs</td>
+                    <td class="status-pass">Submitted</td>
+                </tr>
+            </tbody>
+        </table>
+        <!--<h2 style="margin-top: 60px;">study table ==></h2>
+        <div class="study-table">
+            <img src="studytable.jpg" alt="الجدول الدراسي">
+        </div>-->
+
+        <script>
+            //كود تسجيل الخروج من الموقع والرجوع لصفحة تسجيل الدخول
+if(localStorage.getItem('isLoggedIn')!=='true'){
+    window.location.replace('login.html');
+}
+//2.كود الخروج
+function logoutUser(){
+    if(confirm("Are you sure you want to logout?")){
+        localStorage.removeItem('isLoggedIn');
+        window.location.replace('login.html');
+    }
+}
+//كود تعديل الاسم في صفحة البروفايل
+ //3.تعديل البيانات الشخصية
+ document.addEventListener('DOMContentLoaded', function() {
+    // تعريف العناصر
+    const modal = document.getElementById('editModal');
+    const editBtn = document.getElementById('editProfileBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const saveBtn = document.getElementById('saveChangesBtn');
+    const fileInput = document.getElementById('fileInput');
+    
+    // عناصر العرض في المودال
+    const modalImg = document.getElementById('modalProfileImg');
+    const nameInput = document.getElementById('editNameInput');
+
+    // عناصر العرض الرئيسية في الصفحة
+    const mainImg = document.getElementById('profileImg');
+    const mainName = document.getElementById('profileName');
+
+    // 1. استرجاع البيانات المحفوظة عند فتح الصفحة
+    const savedUser = JSON.parse(localStorage.getItem('userProfile')) || { name: "Adham Sayed" };
+    const savedImg = localStorage.getItem('userImage');
+
+    if(mainName) mainName.innerText = savedUser.name;
+    if(savedImg) {
+        if(mainImg) mainImg.src = savedImg;
+        if(modalImg) modalImg.src = savedImg;
+    }
+
+    // 2. فتح المودال
+    if(editBtn) {
+        editBtn.onclick = function() {
+            modal.style.display = 'flex';
+            nameInput.value = mainName.innerText; // حط الاسم الحالي
+            modalImg.src = mainImg.src; // حط الصورة الحالية
+        }
+    }
+
+    // 3. قفل المودال
+    if(closeModalBtn) {
+        closeModalBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+    }
+
+    // 4. عرض الصورة لما تختارها من الجهاز (Preview)
+    if(fileInput) {
+        fileInput.onchange = function() {
+            if(this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    modalImg.src = e.target.result;
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        }
+    }
+
+    // 5. زرار الحفظ (المهم جداً)
+    if(saveBtn) {
+        saveBtn.onclick = function() {
+            // تحديث الاسم
+            const newName = nameInput.value;
+            if(newName) {
+                mainName.innerText = newName; // غير في الصفحة الرئيسية
+                savedUser.name = newName;
+                localStorage.setItem('userProfile', JSON.stringify(savedUser)); // احفظ في الذاكرة
+            }
+
+            // تحديث الصورة
+            if(modalImg.src !== mainImg.src) {
+                mainImg.src = modalImg.src; // غير في الصفحة الرئيسية
+                localStorage.setItem('userImage', modalImg.src); // احفظ في الذاكرة
+            }
+
+            // اقفل المودال
+            modal.style.display = 'none';
+            alert("Profile Updated Successfully!"); // رسالة تأكيد
+        }
+    }
+    
+    // قفل المودال لو دوست برا الكارت
+    window.onclick = function(event) {
+        if(event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+});
+
+
+
+        </script>
+
+    </div>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <i style="color: #000000; margin-left: 10px; margin-top: 10px;" class="fa-solid fa-arrow-left" id="closeModalBtn"></i>
+                <h3 style=" margin-left: 190px; margin-top: 17px;">Profile</h3>
+            </div>
+            
+            <div class="modal-body">
+                <div class="image-upload-wrapper" onclick="document.getElementById('fileInput').click()">
+                    <img src="hero.png" id="modalProfileImg" alt="Profile">
+                    <div class="camera-icon"><i class="fa-solid fa-camera"></i></div>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+    
+                <div class="input-group">
+                    <label style="color: #000000;">Full Name</label>
+                    <input type="text" id="editNameInput" placeholder="Enter your name">
+                </div>
+    
+                <div class="input-group">
+                    <label style="color: #000000;">Theme</label>
+                    <div class="theme-selector">
+                        <span style="color: #000000;">Dark Mode (Coming Soon)</span>
+                        <i style="color: #000000;" class="fa-solid fa-toggle-off"></i>
+                    </div>
+                </div>
+    
+                <button id="saveChangesBtn" class="save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    
+
+</body>
+</html>
+
+
+
+    <!--<footer class="main-footer">
+        <div class="footer-section left">
+            <span>&copy; Creative_Vision</span>
+        </div>
+
+
+
+        <div class="footer-section right-contact">
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('twitter-popup')">
+                    <i class="fa-brands fa-twitter"></i>
+                    
+                </div>
+                <div id="twitter-popup" class="contact-popup">
+                    <a href="https://x.com/adhamsayed75267?s=08">AdhamSayed</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('instagram-popup')">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div id="instagram-popup" class="contact-popup">
+                    <a href="https://www.instagram.com/adham_bn_sayed77?igsh=bmlvczJuZnh4dTA3">AdhamSayed</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="icon-trigger" onclick="togglePopup('wa-popup')">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div id="wa-popup" class="contact-popup">
+                    <a href="https://wa.me/201551866326">AdhamSayed</a>
+                    <a href="https://wa.me/201553237767">AdhamSayed2</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="footer-section far-right">
+            <small>Developed By:</small>
+            <p>Eng. Adham Sayed</p>
+        </div>
+    </footer>-->
